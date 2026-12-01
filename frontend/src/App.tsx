@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import {
   House,
   ChartNoAxesCombined,
-  CircleHelp,
-  ArrowUpRight,
   RefreshCw,
   MapPin,
   Sun,
@@ -11,15 +9,13 @@ import {
   Monitor,
 } from "lucide-react";
 import type { Schema, Model, Market } from "./types";
-import { fullDate } from "./format";
 import MarketView from "./components/MarketView";
-import ModelView from "./components/ModelView";
 import EstimatorWorkspace from "./components/EstimatorWorkspace";
 import { useTheme } from "./useTheme";
 
 export default function App() {
   const { theme, setTheme } = useTheme();
-  const [view, setView] = useState<"estimate" | "market" | "model">("estimate");
+  const [view, setView] = useState<"estimate" | "market">("estimate");
   const [schema, setSchema] = useState<Schema | null>(null);
   const [model, setModel] = useState<Model | null>(null);
   const [market, setMarket] = useState<Market | null>(null);
@@ -70,7 +66,6 @@ export default function App() {
             [
               ["estimate", "Rent estimator", House],
               ["market", "Market overview", ChartNoAxesCombined],
-              ["model", "About the model", CircleHelp],
             ] as const
           ).map(([key, label, Icon]) => (
             <button
@@ -84,41 +79,13 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="sidebar-foot">
-          <span>Latest listing date</span>
-          <strong>{market ? fullDate(market.posting_end) : "Loading…"}</strong>
-          <p>
-            Asking rents from{" "}
-            {market
-              ? Object.keys(market.source_counts)
-                  .map(
-                    (s) =>
-                      ({
-                        nhatot: "Nhatot",
-                        alonhadat: "Alonhadat",
-                        phongtro123: "Phongtro123",
-                      })[s] || s,
-                  )
-                  .join(", ")
-              : "rental listings"}
-            .
-          </p>
-          <button className="text-link" onClick={() => setView("model")}>
-            How to read your estimate <ArrowUpRight size={14} />
-          </button>
-        </div>
       </aside>
       <div className="app-content">
         <header className="topbar">
           <span>
             Hanoi{" "}
             <span className="breadcrumb">
-              /{" "}
-              {view === "estimate"
-                ? "Estimator"
-                : view === "market"
-                  ? "Market"
-                  : "Model"}
+              / {view === "estimate" ? "Estimator" : "Market"}
             </span>
           </span>
           <div className="theme-picker" role="group" aria-label="Appearance">
@@ -154,17 +121,11 @@ export default function App() {
             </div>
           )}
           <div hidden={view !== "estimate"}>
-            <EstimatorWorkspace
-              schema={schema}
-              model={model}
-              market={market}
-              onModel={() => setView("model")}
-            />
+            <EstimatorWorkspace schema={schema} model={model} />
           </div>
-          {view === "market" && (
+          <div hidden={view !== "market"}>
             <MarketView market={market} loadError={loadError} />
-          )}
-          {view === "model" && <ModelView model={model} />}
+          </div>
           <footer className="page-footer">
             <span>Hanoi Rent Insight</span>
             <span>Asking rents, for reference · Apartments & rooms only</span>

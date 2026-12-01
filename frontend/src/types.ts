@@ -29,14 +29,18 @@ export type Score = {
   r2: number;
   rmse_vnd: number;
 };
-export type District = {
-  category: Category;
-  district: string;
+export type RentSummary = {
   n: number;
   median_vnd: number;
   q25_vnd: number;
   q75_vnd: number;
   area_median: number | null;
+};
+export type District = RentSummary & { category: Category; district: string };
+export type MarketMonth = {
+  month: string;
+  categories: (RentSummary & { category: Category })[];
+  districts: District[];
 };
 export type Market = {
   rows: number;
@@ -45,6 +49,9 @@ export type Market = {
   posting_end: string;
   source_counts: Record<string, number>;
   districts: District[];
+  monthly?: MarketMonth[];
+  monthly_date_basis?: "posted_date";
+  undated_rows?: number;
 };
 export type Model = {
   preview_only?: boolean;

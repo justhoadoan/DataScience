@@ -139,30 +139,65 @@ def evaluate_gate(candidate, baseline, categories, quality, champion=None, polic
     }
 
 
-def market_profile(analysis):
-    data = analysis.loc[analysis.include_price]
+def rent_summary(group):
+    return {
+        "n": len(group),
+        "median_vnd": float(group.price_month_vnd.median()),
+        "q25_vnd": float(group.price_month_vnd.quantile(0.25)),
+        "q75_vnd": float(group.price_month_vnd.quantile(0.75)),
+        "area_median": float(group.area_analysis_m2.median())
+        if group.area_analysis_m2.notna().any()
+        else None,
+    }
+
+
+def district_summaries(data):
     summary = []
     for (category, district), group in data.groupby(["category", "district_analysis"]):
         summary.append(
             {
                 "category": category,
                 "district": district,
-                "n": len(group),
-                "median_vnd": float(group.price_month_vnd.median()),
-                "q25_vnd": float(group.price_month_vnd.quantile(0.25)),
-                "q75_vnd": float(group.price_month_vnd.quantile(0.75)),
-                "area_median": float(group.area_analysis_m2.median())
-                if group.area_analysis_m2.notna().any()
-                else None,
+                **rent_summary(group),
             }
         )
+    return summary
+
+
+def market_profile(analysis):
+    data = analysis.loc[analysis.include_price].copy()
+    # Posting-month summaries describe captured advertisements, not historical
+    # price observations. Keep that distinction in the exported UI contract.
+    dates = pd.to_datetime(data.posted_date, errors="coerce")
+    data["posting_month"] = dates.dt.strftime("%Y-%m")
+    dated = data.loc[data.posting_month.notna()]
+    months = (
+        pd.period_range(dated.posting_month.min(), dated.posting_month.max(), freq="M")
+        if len(dated)
+        else []
+    )
+    monthly = []
+    for period in months:
+        month = str(period)
+        group = dated.loc[dated.posting_month.eq(month)]
+        monthly.append({
+            "month": month,
+            "categories": [
+                {"category": category, **rent_summary(rows)}
+                for category, rows in group.groupby("category")
+            ],
+            "districts": district_summaries(group),
+        })
     return {
         "rows": len(analysis),
         "eligible_rows": len(data),
         "posting_start": str(analysis.posted_date.min()),
         "posting_end": str(analysis.posted_date.max()),
         "source_counts": data.source.value_counts().to_dict(),
-        "districts": summary,
+        "districts": district_summaries(data),
+        "monthly": monthly,
+        "monthly_date_basis": "posted_date",
+        "undated_rows": int(dates.isna().sum()),
         "area_distribution": area_distribution(analysis),
     }
 
@@ -337,3 +372,13 @@ def champion_directory(root):
             "No model has passed the deployment gate. Run the training pipeline first."
         )
     return root / "artifacts/models" / registry["champion"]
+
+
+def serving_directory(root):
+    """Honor an explicitly selected app model while retaining the evaluated champion."""
+    root = Path(root)
+    registry = read_json(root / "artifacts/registry.json", {})
+    selected = registry.get("serving_model")
+    if selected:
+        return root / "artifacts/models" / selected
+    return champion_directory(root)

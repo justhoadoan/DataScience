@@ -1,29 +1,8 @@
 # Hanoi Rent Insight
 
-A rental-price estimation app for Hanoi, built with FastAPI and React.
+Hanoi Rent Insight estimates monthly asking rent for apartments and rooms in Hanoi. FastAPI runs the saved prediction model, and React provides the estimator and monthly market comparison.
 
-## Folder structure
-
-| Folder | Purpose |
-| --- | --- |
-| `src/hanoi_rentals/ingestion/` | Fetch listings and normalize source formats. |
-| `src/hanoi_rentals/analysis/` | Audit listings and generate exploratory reports. |
-| `src/hanoi_rentals/features/` | Shared property-feature extraction and layout rules. |
-| `src/hanoi_rentals/modeling/` | Train and evaluate models, check prediction behavior and generate model reports. |
-| `src/hanoi_rentals/operations/` | Coordinate the pipeline, model registry and saved state. |
-| `src/hanoi_rentals/serving/` | FastAPI application, request validation and prediction endpoints. |
-| `frontend/src/` | React views, forms, API requests and styling. |
-| `data/` | Files used by collection, analysis and training. |
-| `artifacts/` | Saved model bundles and the active-model registry. |
-| `reports/` | Generated reports and figures (created by the pipeline; not tracked). |
-| `scripts/` | Local startup and workflow utilities. |
-| `config/` | Model promotion settings. |
-| `.github/workflows/` | Scheduled data collection and model evaluation. |
-| `docs/` | Local team documentation and plans (not tracked). |
-
-The command-line entry point is `src/hanoi_rentals/cli.py`. Shared repository paths are defined in `src/hanoi_rentals/paths.py`.
-
-## Run locally
+## Run the app
 
 Use Python 3.12, Node.js 22.12 or later, and npm. Run commands from the repository root.
 
@@ -31,65 +10,9 @@ Use Python 3.12, Node.js 22.12 or later, and npm. Run commands from the reposito
 ./scripts/run_local.sh
 ```
 
-The script installs dependencies, builds the frontend and starts the application. It uses the saved model when the registry is present and runs training if the registry is missing.
+The script installs the locked dependencies, builds the frontend and starts the backend. The repository includes the selected model bundle, so the app can start without retraining. If the model registry is missing, the script runs training first.
 
-Open the application at **http://127.0.0.1:8000** and the API documentation at **http://127.0.0.1:8000/docs**.
-
-To use another port, run `PORT=8080 ./scripts/run_local.sh`.
-
-### Temporal-model preview
-
-After local setup, run a small collection and an isolated date-feature experiment:
-
-```bash
-.venv/bin/python -m hanoi_rentals.cli replay-observations
-.venv/bin/python -m hanoi_rentals.cli crawl --since 2025-11-01 --until 2026-11-30 --max-pages 3
-.venv/bin/python -m hanoi_rentals.cli train-temporal
-.venv/bin/python -m hanoi_rentals.cli --root .work/temporal-preview serve --port 8001
-```
-
-Open **http://127.0.0.1:8001** when training reports `preview_ready`. This preview uses its own model registry. The regular app continues to use the approved model.
-
-Collection targets **1 November 2025 through 30 November 2026**, covering 13 calendar months. Live collection is bounded by today in Hanoi and the project deadline.
-
-Use `temporal-coverage` for the monthly collection inventory. After `train-temporal`, run `evaluate-temporal` to summarize November chronological validation in `reports/temporal/november_evaluation.json`. Each fold trains on earlier prices and purges validation property groups. November has already been used during development, so its results are retrospective. Before month-end, the report covers the observations available so far. The former `evaluate-temporal-holdout` command calls the same assessment for compatibility.
-
-Run `.venv/bin/python -m hanoi_rentals.cli train-temporal --enriched` to try ward, project and bathroom inputs together with recovered area/bedroom/furnishing values from each observation's own archived text. It compares the dated baseline, recovered inputs alone, and the full enriched model on identical chronological folds. This command exports the enriched trial to the same preview, even if its validation scores are worse; it does not promote it. The preview form reads optional fields and location choices from the trained artifact. Identically named wards in the same district use the most observed source-specific key in the form; training keys remain separate across sources. Missing fields remain unknown, and extraction provenance is not a predictor.
-
-A monthly candidate replaces the champion only if it passes the quality budgets in `config/promotion.json` and its gain over the champion is clear of benchmark noise: the 95% lower bound of a paired bootstrap must be above zero.
-
-### Crawl and resume
-
-A new crawl downloads fresh responses. Omit `--max-pages` to traverse all accessible pages:
-
-```bash
-.venv/bin/python -m hanoi_rentals.cli crawl --since 2025-11-01 --until 2026-11-30
-.venv/bin/python -m hanoi_rentals.cli backfill-archives --since 2025-11-01 --until 2026-11-30
-```
-
-To continue an interrupted crawl, use its printed run ID and the same date/source/category options. Keep that run's local raw responses available:
-
-```bash
-.venv/bin/python -m hanoi_rentals.cli crawl --since 2025-11-01 --until 2026-11-30 --resume RUN_ID
-```
-
-Use `--sources nhatot` or `--categories nha_tro` to select a source or category. A verification challenge stops requests to that source and is reported as incomplete collection.
-
-### Phongtro123
-
-Fetch the public Hanoi apartment and room listings with:
-
-```bash
-.venv/bin/python -m hanoi_rentals.cli crawl --sources phongtro123 --since 2025-11-01 --until 2026-11-30
-```
-
-For a targeted crawl, use `--categories`, `--start-page` and `--max-pages`. For example, these options select seven room listing pages starting at page 52:
-
-```bash
-.venv/bin/python -m hanoi_rentals.cli crawl --sources phongtro123 --categories nha_tro --since 2025-11-01 --until 2025-11-30 --start-page 52 --max-pages 7
-```
-
-Page numbers may shift as listings change. The date window filters the displayed listing date, and prices are dated to the day the page was downloaded in Hanoi. To resume a targeted crawl, reuse the starting page along with the source, category, and date options.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). To use a different port, run `PORT=8080 ./scripts/run_local.sh`.
 
 ### Manual setup
 
@@ -104,27 +27,153 @@ cd ..
 .venv/bin/python -m hanoi_rentals.cli serve
 ```
 
-### Frontend development
-
-Start the backend in one terminal.
-
-```bash
-.venv/bin/python -m hanoi_rentals.cli serve
-```
-
-Start Vite in another terminal after installing the frontend dependencies.
-
-```bash
-cd frontend
-npm run dev
-```
-
-Open the address printed by Vite. Requests to `/api` are forwarded to the backend on port 8000.
-
 ### Docker
 
 ```bash
 docker compose up --build
 ```
 
-Open **http://127.0.0.1:8000**. Stop the containers with `docker compose down`.
+The container serves the app on [http://127.0.0.1:8000](http://127.0.0.1:8000), bound to the local machine. It includes the frontend and selected model bundle. Stop it with `docker compose down`.
+
+## What the app does
+
+**Rent estimator** accepts property type, district, usable area, bedrooms, furnishing and an estimate date. Ward/commune, development and bathrooms are available under More property details. Leave uncertain details unspecified; use zero bedrooms only for an explicit studio.
+
+The estimate date defaults to today in Hanoi. The allowed window covers two complete calendar months before and after the current month. An accepted future date does not establish forecast accuracy. Dates beyond the model's observed data use its last learned price level.
+
+**Market overview** compares apartments and rooms across 13 posting months, November 2025 through November 2026. Selecting a month in the dropdown or chart updates the district table. The table shows median rent and the middle 50% of asking prices. Groups need at least ten observations to appear.
+
+Market summaries use audited prices grouped by advertisement posting date. A price may have been captured later than its posting date, so the chart is a descriptive sample comparison, not a historical rent index. The bundled `market.json` supplies these summaries without requiring local raw data.
+
+Both views support Light, Dark and System appearance. The estimator retains submitted inputs and marks a result stale when those inputs are edited.
+
+## The selected model
+
+The default app serves enriched model `45b83f36021b9ce9`, a pooled log-target histogram gradient boosting estimator with monotonic constraints on selected property inputs. It uses date, ward/commune, development and bathrooms alongside the core property features for both apartments and rooms. This artifact represents time as elapsed days; the cyclic-month representation belongs to a separate experiment.
+
+`artifacts/registry.json` keeps two selections:
+
+| Field | Purpose |
+| --- | --- |
+| `serving_model` | The model explicitly selected for the app. |
+| `champion` | The model approved by the standard benchmark procedure. |
+
+The serving resolver prefers `serving_model`. Removing that field restores champion serving after a restart. Standard training can update the champion without replacing the explicit app selection.
+
+The enriched bundle lives under `artifacts/models/`, so local and Docker startup use the same files. The service checks the model checksum, dependency versions and layout policy before loading it. Restart the backend after changing the selected bundle or its saved market export.
+
+The selection preserves the model's saved experimental results. It does not record an automatic promotion or prove an accuracy gain. November labels have already informed development, so the chronological scores are retrospective. Estimates describe advertised monthly rent; agreed rent, service charges and individual property conditions may differ.
+
+## API
+
+| Method and path | Returns |
+| --- | --- |
+| `GET /api/health` | Service status and loaded model version. |
+| `GET /api/schema` | Supported fields, location choices and date limits. |
+| `POST /api/predict` | Monthly rent estimate and its input/model context. |
+| `GET /api/model` | Feature schema, model version and saved evaluation metrics. |
+| `GET /api/market` | Overall and monthly market summaries. |
+| `GET /metrics` | Process request counts and durations. |
+
+The backend validates requests independently of the browser. Invalid inputs return 422; an unavailable model returns 503. The frontend cancels superseded requests and ignores obsolete responses so an older estimate cannot overwrite a newer one.
+
+## Frontend development
+
+Start the backend in one terminal:
+
+```bash
+.venv/bin/python -m hanoi_rentals.cli serve
+```
+
+Start Vite in another terminal after installing the frontend dependencies:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open the address printed by Vite. Its proxy forwards `/api` and `/metrics` to port 8000. A backend started on another port needs a matching proxy configuration.
+
+## Collect data
+
+The collection window is 1 November 2025 through 30 November 2026, covering 13 calendar months. Crawl arguments filter posting dates. A fresh response records the day its price was observed; fetching an old advertisement today does not recover its historical price.
+
+A fresh crawl downloads from the network. Omit `--max-pages` to traverse all accessible pages:
+
+```bash
+.venv/bin/python -m hanoi_rentals.cli crawl --since 2025-11-01 --until 2026-11-30
+.venv/bin/python -m hanoi_rentals.cli backfill-archives --since 2025-11-01 --until 2026-11-30
+```
+
+Nhatot and Phongtro123 are the default live sources. Alonhadat has an adapter, but robot verification or access failures are reported as incomplete collection. Reaching the end of an accessible feed does not prove complete historical coverage.
+
+### Resume a crawl
+
+Use the interrupted run's ID and the same date, source, category and starting-page options. Retain that run's raw responses and receipts:
+
+```bash
+.venv/bin/python -m hanoi_rentals.cli crawl --since 2025-11-01 --until 2026-11-30 --resume RUN_ID
+```
+
+Resume verifies response hashes and request identities before replaying cached bytes. It retains the original observation date. Use `--sources nhatot` or `--categories nha_tro` to narrow collection.
+
+### Phongtro123
+
+To fetch Hanoi apartments and rooms from this source:
+
+```bash
+.venv/bin/python -m hanoi_rentals.cli crawl --sources phongtro123 --since 2025-11-01 --until 2026-11-30
+```
+
+For a bounded room crawl, this example requests seven pages starting at page 52:
+
+```bash
+.venv/bin/python -m hanoi_rentals.cli crawl --sources phongtro123 --categories nha_tro --since 2025-11-01 --until 2025-11-30 --start-page 52 --max-pages 7
+```
+
+Page positions can shift as advertisements change. Resume with the same starting page and filters.
+
+## Train and evaluate
+
+`eda` audits the snapshot and generates analysis outputs. `train` runs audit, EDA, fitting and evaluation, then applies the promotion policy. These commands use existing data; a new crawl is a separate operation unless invoked through `refresh`.
+
+The dated experiments need retained observations or verified archive evidence within the collection window. Live retrieval after the deadline cannot create an earlier price observation. This sequence shows a bounded crawl and an isolated date-feature run:
+
+```bash
+.venv/bin/python -m hanoi_rentals.cli replay-observations
+.venv/bin/python -m hanoi_rentals.cli crawl --since 2025-11-01 --until 2026-11-30 --max-pages 3
+.venv/bin/python -m hanoi_rentals.cli train-temporal
+.venv/bin/python -m hanoi_rentals.cli --root .work/temporal-preview serve --port 8001
+```
+
+Open [http://127.0.0.1:8001](http://127.0.0.1:8001) when training reports `preview_ready`. A new experiment writes its own preview registry and leaves the default app's `serving_model` unchanged.
+
+Use `.venv/bin/python -m hanoi_rentals.cli train-temporal --enriched` to compare recovered area, bedroom and furnishing values plus ward, development and bathrooms. Recovery uses each observation's matching archived text. Missing fields remain unknown, ward keys stay source-specific, and extraction provenance is excluded from the predictor. When ward names coincide in a district, the form uses the most observed source-specific key. The command exports the requested enriched trial even if its score is worse.
+
+Temporal folds train on earlier observations and remove property groups found in later validation data. Variants share the same evaluation cases. `temporal-coverage` reports the monthly inventory; `evaluate-temporal` summarizes November results in `reports/temporal/november_evaluation.json`. The older `evaluate-temporal-holdout` command is an alias for the same retrospective assessment.
+
+The standard promotion procedure uses `config/promotion.json`. Candidates must satisfy data and error budgets and show sufficient improvement over the benchmark champion, including a positive 95% paired-bootstrap lower bound when required. Passing that procedure updates `champion`; it does not replace a pinned `serving_model`.
+
+## Check changes
+
+Run the backend tests with `.venv/bin/python -m unittest discover -s tests -v`. Build the frontend with `npm run build` from `frontend/`. Tests cover request validation, serving selection, crawler boundaries, feature parity and monthly aggregation, including invalid dates and empty periods.
+
+## Code layout
+
+| Path | Responsibility |
+| --- | --- |
+| `src/hanoi_rentals/cli.py` | Command-line entry point. |
+| `src/hanoi_rentals/ingestion/` | Source requests, parsing, pagination and captured observations. |
+| `src/hanoi_rentals/analysis/` | Price/scope audit, EDA and analysis outputs. |
+| `src/hanoi_rentals/features/` | Property extraction, date representation and shared input rules. |
+| `src/hanoi_rentals/modeling/` | Estimators, comparisons, chronological validation and diagnostics. |
+| `src/hanoi_rentals/operations/` | Pipeline stages, registry, market summaries and saved state. |
+| `src/hanoi_rentals/serving/` | FastAPI loading, validation and prediction routes. |
+| `frontend/src/` | React views, form state, themes and styles. |
+| `artifacts/` | Model registry and saved bundles. |
+| `config/` | Evaluation policy and feature references. |
+| `data/` | Collection, audit and training inputs. |
+| `reports/` | Generated experiment outputs and figures. |
+| `scripts/` | Startup and operational utilities. |
+
+`src/hanoi_rentals/paths.py` defines shared repository paths. Raw archives, intermediate outputs and most experiment results stay local; the app's selected bundle is included in version control.

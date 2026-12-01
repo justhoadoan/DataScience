@@ -26,7 +26,7 @@ from hanoi_rentals.features.bedrooms import (
 )
 from hanoi_rentals.features.dates import ZONE, today_hanoi, valuation_date_limits
 from hanoi_rentals.features.property_inputs import bathroom_value
-from hanoi_rentals.operations.registry import champion_directory, read_json
+from hanoi_rentals.operations.registry import read_json, serving_directory
 
 LOGGER = logging.getLogger(__name__)
 CATEGORY_LABELS = {"can_ho_chung_cu": "Apartment", "nha_tro": "Room"}
@@ -86,7 +86,7 @@ class PredictionRequest(BaseModel):
 
 class ModelService:
     def __init__(self, root):
-        bundle = champion_directory(root)
+        bundle = serving_directory(root)
         self.metadata = read_json(bundle / "metadata.json")
         if (
             sha256((bundle / "model.joblib").read_bytes()).hexdigest()
@@ -239,16 +239,16 @@ class ModelService:
         elif valuation_date > self.model.date_range_[1]:
             # Tree models cannot extrapolate time: later dates reuse the last learned level.
             warnings.append(
-                f"The valuation date is beyond the training data (through {self.model.date_range_[1]}). "
-                "The model uses the last learned price level; it does not forecast future trends."
+                f"Price data ends on {self.model.date_range_[1]}. "
+                "For later dates, the estimate uses the last learned price level; it does not forecast a new trend."
             )
         elif valuation_date < self.model.date_range_[0]:
             warnings.append(
-                "The valuation date predates the training data. Accuracy for this period has not been established."
+                "The chosen date is earlier than the available price data. Accuracy for this period has not been measured."
             )
         if self.metadata.get("preview_only"):
             warnings.append(
-                "This is a chronological preview model, not the approved production model."
+                "This model was selected for its additional property details. Its development results do not establish accuracy on future rents."
             )
         support = self.local_evidence(payload)
         if (
@@ -256,7 +256,7 @@ class ModelService:
             and support["nearby_training_n"] < 10
         ):
             warnings.append(
-                f"Only {support['nearby_training_n']} training listings have the same type and district with a similar area. Evidence for different layouts is limited."
+                "There is limited data for properties of this type, district and size. Treat the estimate as a guide."
             )
         if payload.bedrooms is not None and "bedrooms_analysis" not in used:
             reason = (
@@ -273,7 +273,7 @@ class ModelService:
             and support["bedroom_training_n"] < 5
         ):
             warnings.append(
-                f"Only {support['bedroom_training_n']} similar-size training listings have this bedroom count. The local layout effect has limited evidence."
+                "Few similar-size properties have this bedroom count. The effect of this layout is less certain."
             )
         low, high = self.model.area_range_
         if (
@@ -295,11 +295,11 @@ class ModelService:
         )
         if similar is None or similar["n"] < 30:
             warnings.append(
-                "Fewer than 30 listings in the sample have this property type and district."
+                "There is limited data for this property type in the selected district."
             )
         if payload.bedrooms is None and "bedrooms_analysis" in used:
             warnings.append(
-                "Bedrooms were not specified. The model uses its learned missing-value treatment."
+                "The bedroom count was left blank. The estimate accounts for this missing detail."
             )
         stats = self.metadata["category_metrics"][payload.category]
         feature_names = {

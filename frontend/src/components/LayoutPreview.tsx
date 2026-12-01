@@ -85,10 +85,10 @@ export default function LayoutPreview({
         </strong>
         <p>
           {count === 0
-            ? "A bed, kitchen and bathroom can share one self-contained space."
-            : "Count enclosed sleeping rooms, rather than beds or kitchen areas."}
+            ? "A studio has no separate bedroom."
+            : "Count separate sleeping rooms. Beds and kitchen areas do not count."}
         </p>
-        <small>Conceptual diagram, not an actual floor plan.</small>
+        <small>Illustration only.</small>
       </div>
     </div>
   );

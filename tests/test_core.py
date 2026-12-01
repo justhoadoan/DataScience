@@ -1,4 +1,5 @@
 import io
+import json
 import tarfile
 import tempfile
 from pathlib import Path
@@ -6,7 +7,11 @@ from unittest import SkipTest, TestCase
 
 import numpy as np
 
-from hanoi_rentals.operations.registry import evaluate_gate, gain_lower_bound
+from hanoi_rentals.operations.registry import (
+    evaluate_gate,
+    gain_lower_bound,
+    serving_directory,
+)
 from hanoi_rentals.operations.state import restore_state
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +60,23 @@ class GateTests(TestCase):
         self.assertLess(gain_lower_bound(old, rng.permutation(old)), 0)
 
 
+class ServingSelectionTests(TestCase):
+    def test_explicit_selection_survives_champion_change(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "artifacts").mkdir()
+            registry = root / "artifacts/registry.json"
+            for champion_id in ["old", "new"]:
+                registry.write_text(json.dumps({
+                    "champion": champion_id, "serving_model": "enriched"
+                }))
+                self.assertEqual(
+                    serving_directory(root), root / "artifacts/models/enriched"
+                )
+            registry.write_text(json.dumps({"champion": "new"}))
+            self.assertEqual(serving_directory(root), root / "artifacts/models/new")
+
+
 class StateTests(TestCase):
     def test_restore_rejects_unexpected_members(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -86,6 +108,28 @@ class ApiTests(TestCase):
 
     def predict(self, **body):
         return self.client.post("/api/predict", json=body)
+
+    def test_default_serves_enriched_model_and_location_options(self):
+        model = self.client.get("/api/model").json()
+        schema = self.client.get("/api/schema").json()
+        self.assertEqual(model["version"], "45b83f36021b9ce9")
+        for category in ["can_ho_chung_cu", "nha_tro"]:
+            self.assertTrue(
+                {"valuation_date", "ward_key", "project_id", "bathroom_count"}
+                <= set(model["category_feature_schema"][category])
+            )
+        self.assertTrue(schema["property_options"]["wards"])
+        self.assertTrue(schema["property_options"]["projects"])
+        ward = schema["property_options"]["wards"][0]
+        response = self.predict(
+            category="can_ho_chung_cu", district=ward["district"], area_m2=50,
+            valuation_date=schema["valuation_date"]["today"],
+            ward_key=ward["value"], bathrooms=1,
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertTrue(response.json()["date_feature_used"])
+        self.assertIn("Ward / commune", response.json()["used_features"])
+        self.assertEqual(response.json()["model_version"], model["version"])
 
     def test_prediction_and_district_normalization(self):
         exact = self.predict(category="nha_tro", district="Cầu Giấy", area_m2=20)

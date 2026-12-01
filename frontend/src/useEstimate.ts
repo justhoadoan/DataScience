@@ -159,7 +159,7 @@ export function useEstimate(schema: Schema | null) {
       if (error instanceof Error && error.name === "AbortError") return;
       if (id === request.current)
         setErrors({
-          form: "Connection lost. Check your connection and try again.",
+          form: "The estimate could not be loaded. Please try again.",
         });
     } finally {
       if (id === request.current) setBusy(false);

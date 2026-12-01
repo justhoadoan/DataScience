@@ -1,20 +1,14 @@
-import {
-  ArrowRight,
-  Info,
-  LoaderCircle,
-  ArrowUpRight,
-  ChevronDown,
-} from "lucide-react";
-import type { Schema, Model, Market } from "../types";
+import { ArrowRight, Info, LoaderCircle, ChevronDown } from "lucide-react";
+import type { Schema, Model } from "../types";
 import { useEstimate } from "../useEstimate";
-import { money, count, fullDate } from "../format";
+import { money, fullDate } from "../format";
 import LayoutPreview from "./LayoutPreview";
 
 const categoryName = (value: string) =>
   value === "can_ho_chung_cu" ? "Apartment" : "Room";
 const calendarDate = fullDate;
 const bathroomName = (value: string | number) =>
-  `${value} bathroom${Number(value) === 1 ? "" : "s"} / WC`;
+  `${value} bathroom${Number(value) === 1 ? "" : "s"}`;
 const bedroomName = (value: string) =>
   value === ""
     ? "Bedrooms not specified"
@@ -25,13 +19,9 @@ const bedroomName = (value: string) =>
 export default function EstimatorWorkspace({
   schema,
   model,
-  market,
-  onModel,
 }: {
   schema: Schema | null;
   model: Model | null;
-  market: Market | null;
-  onModel: () => void;
 }) {
   const {
     draft,
@@ -55,12 +45,8 @@ export default function EstimatorWorkspace({
       <div className="screen-heading">
         <div>
           <h1>Rental estimate</h1>
-          <p>Estimate an apartment or room using Hanoi's rental listings.</p>
+          <p>Get a monthly rent estimate for an apartment or room in Hanoi.</p>
         </div>
-        <span className="scope-stamp">
-          {market ? count(market.eligible_rows) : "—"} listings in the price
-          sample
-        </span>
       </div>
       <div className="workspace-grid">
         <form
@@ -70,7 +56,7 @@ export default function EstimatorWorkspace({
           aria-busy={busy}
         >
           <div className="panel-heading">
-            <h2>Your property</h2>
+            <h2>Property details</h2>
             <span>* Required</span>
           </div>
           <fieldset className="category-field">
@@ -150,7 +136,7 @@ export default function EstimatorWorkspace({
                 <span>m²</span>
               </div>
               <p id="area-help" className="field-help">
-                The area of the apartment or room itself.
+                Enter the area of the unit you want to rent.
               </p>
               {errors.area_m2 && (
                 <p id="area-error" className="field-error">
@@ -171,7 +157,7 @@ export default function EstimatorWorkspace({
                   aria-describedby="bedrooms-help bedrooms-error"
                 >
                   <option value="">Not specified</option>
-                  <option value="0">0 — Studio / open plan</option>
+                  <option value="0">0 (studio)</option>
                   {Array.from({ length: maximum }, (_, i) => (
                     <option key={i + 1} value={String(i + 1)}>
                       {i + 1} separate bedroom{i === 0 ? "" : "s"}
@@ -179,7 +165,7 @@ export default function EstimatorWorkspace({
                   ))}
                   {invalidLayout && (
                     <option value={draft.bedrooms} disabled>
-                      {draft.bedrooms} bedrooms — exceeds area limit
+                      {draft.bedrooms} bedrooms (exceeds area limit)
                     </option>
                   )}
                 </select>
@@ -220,7 +206,7 @@ export default function EstimatorWorkspace({
             </div>
             {valuationDates && (
               <div className="field">
-                <label htmlFor="valuation_date">Valuation date</label>
+                <label htmlFor="valuation_date">Estimate date</label>
                 <input
                   id="valuation_date"
                   type="date"
@@ -257,7 +243,7 @@ export default function EstimatorWorkspace({
             ) && (
               <details className="property-details">
                 <summary>
-                  Location & amenities <span>Optional</span>
+                  More property details <span>Optional</span>
                   <small>Ward, development and bathrooms</small>
                 </summary>
                 <div className="form-grid">
@@ -346,7 +332,7 @@ export default function EstimatorWorkspace({
                   {schema?.optional.includes("bathrooms") && (
                     <div className="field">
                       <label htmlFor="bathrooms">
-                        Bathrooms / WC{" "}
+                        Bathrooms{" "}
                         <span className="optional-label">Optional</span>
                       </label>
                       <div className="select-wrap">
@@ -421,14 +407,13 @@ export default function EstimatorWorkspace({
             aria-atomic="true"
           >
             <div className="panel-heading">
-              <h2>Your rent estimate</h2>
+              <h2>Estimated monthly rent</h2>
               <span>VND / month</span>
             </div>
             {stale && (
               <p className="stale-notice" role="status">
                 <Info size={15} />
-                Your details have changed. Select “Update estimate” to refresh
-                the result.
+                Your details have changed. Update the estimate to use them.
               </p>
             )}
             {estimate && submitted ? (
@@ -438,9 +423,11 @@ export default function EstimatorWorkspace({
                   {submitted.area} m²
                   <br />
                   {bedroomName(submitted.bedrooms)} ·{" "}
-                  {schema?.furnishing.find(
-                    (f) => f.value === submitted.furnishing,
-                  )?.label || submitted.furnishing}
+                  {submitted.furnishing === "Unknown"
+                    ? "Furnishing not specified"
+                    : schema?.furnishing.find(
+                        (f) => f.value === submitted.furnishing,
+                      )?.label || submitted.furnishing}
                   {(submitted.ward_key !== "Unknown" ||
                     submitted.project_id !== "Unknown" ||
                     submitted.bathrooms !== "") && (
@@ -462,7 +449,7 @@ export default function EstimatorWorkspace({
                     </>
                   )}
                   <br />
-                  Valuation date:{" "}
+                  Estimate date:{" "}
                   <time dateTime={estimate.valuation_date}>
                     {calendarDate(estimate.valuation_date)}
                   </time>{" "}
@@ -472,115 +459,43 @@ export default function EstimatorWorkspace({
                   {money(estimate.prediction_vnd_month)}
                   <span>million VND / month</span>
                 </div>
-                <div className="quote-metrics">
-                  <div>
-                    <span>Average validation error</span>
-                    <strong>
-                      {money(estimate.historical_error.mae_vnd)} million VND
-                    </strong>
-                  </div>
-                  <div>
-                    <span>
-                      {estimate.historical_error.evaluation_kind ===
-                      "frozen_benchmark"
-                        ? "Saved benchmark"
-                        : "Chronological validation"}
-                    </span>
-                    <strong>
-                      {count(estimate.historical_error.n)} listings
-                    </strong>
-                  </div>
-                </div>
                 <p className="quote-explanation">
-                  {estimate.historical_error.note} Actual rents also depend on
-                  the exact location, condition and service charges.
+                  This is an estimate of the advertised rent. The agreed rent
+                  and service fees may differ.
                 </p>
                 {estimate.warnings.length > 0 && (
-                  <ul className="warnings">
-                    {estimate.warnings.map((w) => (
-                      <li key={w}>{w}</li>
-                    ))}
-                  </ul>
+                  <details className="estimate-notes">
+                    <summary>Notes for this estimate</summary>
+                    <ul className="warnings">
+                      {estimate.warnings.map((w) => (
+                        <li key={w}>{w}</li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
-                <div className="version-note">
-                  Model <code>{estimate.model_version.slice(0, 8)}</code> ·
-                  Using: {estimate.used_features.join(", ") || "overall median"}
-                </div>
               </>
             ) : (
               <>
-                <p className="empty-title">Start with a location and area.</p>
+                <p className="empty-title">Your estimate will appear here.</p>
                 <p className="quote-explanation">
-                  Enter your property details to get an estimate. Leave optional
-                  information as “Not specified” if you are unsure.
-                </p>
-                <div className="quote-metrics">
-                  <div>
-                    <span>Property types</span>
-                    <strong>Apartments & rooms</strong>
-                  </div>
-                  <div>
-                    <span>Currency & period</span>
-                    <strong>VND / month</strong>
-                  </div>
-                </div>
-                <p className="quote-explanation">
-                  Estimates reflect advertised rents, not signed tenancy
-                  agreements.
+                  Choose a district, enter the area and select Estimate rent.
+                  Leave optional details blank if you are unsure.
                 </p>
               </>
             )}
           </section>
-          {estimate &&
-            submitted &&
-            estimate.support.category_comparison.length > 0 && (
-              <section className="panel nearby-panel">
-                <div className="panel-heading">
-                  <h2>Similar-size listings</h2>
-                  <span>{submitted.district}</span>
-                </div>
-                <p className="section-note">
-                  In the training data: {submitted.area} m² ±{" "}
-                  {estimate.support.area_tolerance_m2} m².
-                </p>
-                <div className="nearby-head">
-                  <span>Property type</span>
-                  <span>Listings</span>
-                  <span>Median asking rent</span>
-                </div>
-                {estimate.support.category_comparison.map((c) => (
-                  <div className="nearby-row" key={c.category}>
-                    <span>{categoryName(c.category)}</span>
-                    <span className="num">{count(c.n)}</span>
-                    <strong className="num">
-                      {c.median_vnd === null
-                        ? "Too few listings"
-                        : `${money(c.median_vnd)} million VND`}
-                    </strong>
-                  </div>
-                ))}
-                <p className="section-note">
-                  These figures do not control for furnishing, layout or
-                  condition. Room listings can include serviced apartments, so
-                  the two price ranges may overlap.
-                </p>
-              </section>
-            )}
           <section className="panel layout-panel">
             <div className="panel-heading">
               <h2>What counts as a bedroom?</h2>
-              <button className="text-link" onClick={onModel} type="button">
-                About the model <ArrowUpRight size={14} />
-              </button>
             </div>
             <LayoutPreview bedrooms={draft.bedrooms} invalid={invalidLayout} />
-            <p className="section-note">
-              {bedroomUsed
-                ? "The model uses separate bedrooms when provided. An unspecified count stays missing; it is not replaced with zero."
-                : sparseBedrooms
-                  ? "Bedroom coverage is too low for this property type. Entering a count will not change its predicted rent."
-                  : "This model does not use bedroom counts for this property type. Entering one will not change its predicted rent."}
-            </p>
+            {!bedroomUsed && (
+              <p className="section-note">
+                {sparseBedrooms
+                  ? "There is not enough bedroom data for this property type. The count will not affect this estimate."
+                  : "Bedroom count does not affect estimates for this property type."}
+              </p>
+            )}
             <details>
               <summary>Area and bedroom limits</summary>
               <p>
