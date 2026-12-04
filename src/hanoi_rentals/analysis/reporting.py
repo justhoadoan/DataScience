@@ -8,6 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import LogFormatterMathtext, LogLocator, MaxNLocator, NullFormatter
 import seaborn as sns
 
 from hanoi_rentals.analysis.audit import (
@@ -22,6 +23,20 @@ from hanoi_rentals.analysis.audit import (
 
 COLORS = {"nhatot": "#2678A6", "alonhadat": "#D17C32", "phongtro123": "#398269"}
 MISSING_COLS = ["area_m2", "bedrooms", "toilets", "furniture"]
+ANALYSIS_MISSING_COLS = {
+    "area_m2": "area_analysis_m2",
+    "bedrooms": "bedrooms_analysis",
+    "toilets": "toilets_analysis",
+    "furniture": "furniture_analysis",
+}
+NUMERIC_EDA_COLS = [
+    "price_month_vnd",
+    "area_analysis_m2",
+    "bedrooms_analysis",
+    "toilets_analysis",
+]
+NUMERIC_EDA_LABELS = ["Rent", "Area", "Bedrooms", "WC"]
+CORRELATION_MIN_PAIRS = 30
 FEATURES = [
     "category",
     "district_analysis",
@@ -77,6 +92,84 @@ def missing_summary(df):
         .agg(lambda x: 100 * x.isna().mean())
         .round(1)
     )
+
+
+def missing_comparison(df):
+    """Compare original and audited fields on identical rows within each group."""
+    rows = []
+    for (source, category), group in df.groupby(["source", "category"]):
+        for original, analysis in ANALYSIS_MISSING_COLS.items():
+            missing = {}
+            for stage, column in [("before", original), ("after", analysis)]:
+                values = group[column]
+                unknown = values.isna() | values.astype("string").str.strip().isin(
+                    ["", "Unknown"]
+                )
+                missing[stage] = int(unknown.sum())
+            rows.append(
+                {
+                    "source": source,
+                    "category": category,
+                    "field": original,
+                    "analysis_field": analysis,
+                    "n": len(group),
+                    "before_missing_n": missing["before"],
+                    "after_missing_n": missing["after"],
+                    "before_known_n": len(group) - missing["before"],
+                    "after_known_n": len(group) - missing["after"],
+                    "before_missing_pct": round(100 * missing["before"] / len(group), 1),
+                    "after_missing_pct": round(100 * missing["after"] / len(group), 1),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def numeric_eda_groups(df):
+    """Keep audited prices and observed numeric values, separately by property type."""
+    price = df.loc[df.include_price]
+    for category in CATEGORIES:
+        group = price.loc[price.category.eq(category), NUMERIC_EDA_COLS]
+        numeric = group.apply(pd.to_numeric, errors="coerce").replace(
+            [np.inf, -np.inf], np.nan
+        )
+        yield category, numeric
+
+
+def numeric_eda_summary(df):
+    rows = []
+    for category, numeric in numeric_eda_groups(df):
+        for field in NUMERIC_EDA_COLS:
+            values = numeric[field].dropna()
+            rows.append(
+                {
+                    "category": category,
+                    "field": field,
+                    "total_n": len(numeric),
+                    "known_n": len(values),
+                    "missing_n": len(numeric) - len(values),
+                    "minimum": values.min(),
+                    "q25": values.quantile(0.25),
+                    "median": values.median(),
+                    "q75": values.quantile(0.75),
+                    "p99": values.quantile(0.99),
+                    "maximum": values.max(),
+                    "above_p99_n": int(values.gt(values.quantile(0.99)).sum()),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def correlation_tables(df, min_pairs=CORRELATION_MIN_PAIRS):
+    """Use each pair's observed cases; do not impute or pool property categories."""
+    output = {}
+    for category, numeric in numeric_eda_groups(df):
+        observed = numeric.notna().astype("int64")
+        output[category] = {
+            "n_pairs": observed.T @ observed,
+            "pearson": numeric.corr(method="pearson", min_periods=min_pairs),
+            "spearman": numeric.corr(method="spearman", min_periods=min_pairs),
+        }
+    return output
 
 
 def feature_coverage(df):
@@ -309,6 +402,52 @@ def plot_missing(df, root):
     )
 
 
+def plot_missing_comparison(df, root):
+    comparison = missing_comparison(df)
+    destination = Path(root) / "reports/tables/missingness_before_after.csv"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    comparison.to_csv(destination, index=False)
+    fig, axes = plt.subplots(1, 2, figsize=(21, 7))
+    for stage, ax, title in [
+        ("before", axes[0], "Before audit — original fields"),
+        ("after", axes[1], "After audit — analysis fields"),
+    ]:
+        values = comparison.pivot(
+            index=["source", "category"],
+            columns="field",
+            values=f"{stage}_missing_pct",
+        ).reindex(columns=MISSING_COLS)
+        values.index = [
+            f"{source} / {LABELS[category]}" for source, category in values.index
+        ]
+        if stage == "after":
+            values = values.rename(columns=ANALYSIS_MISSING_COLS)
+        sns.heatmap(
+            values,
+            annot=True,
+            fmt=".1f",
+            vmin=0,
+            vmax=100,
+            cmap="YlOrBr",
+            ax=ax,
+            cbar_kws={"label": "% missing / unknown"},
+        )
+        ax.set(title=title, xlabel="", ylabel="")
+        ax.tick_params(axis="x", labelrotation=25, labelsize=10)
+        for label in ax.get_xticklabels():
+            label.set_horizontalalignment("right")
+    fig.suptitle(
+        f"Missing or unknown information — same {len(df):,} listings", fontsize=16
+    )
+    return save(
+        fig,
+        "02b_missingness_before_after",
+        "Same rows in both panels; before median imputation. Unknown furnishing remains missing.\n"
+        "Audit can recover title evidence or reject unreliable source values.",
+        root,
+    )
+
+
 def plot_distributions(price, value, name, xlabel, root):
     fig, axes = plt.subplots(1, len(CATEGORIES), figsize=(12, 4.8))
     for cat, ax in zip(CATEGORIES, axes):
@@ -473,12 +612,194 @@ def plot_sources(price, root):
     )
 
 
+def plot_price_histograms(df, root):
+    summary = numeric_eda_summary(df)
+    destination = Path(root) / "reports/tables/numeric_eda_summary.csv"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    summary.to_csv(destination, index=False)
+    fig, axes = plt.subplots(2, 3, figsize=(17, 8.5))
+    for row, (category, numeric) in enumerate(numeric_eda_groups(df)):
+        values = numeric.price_month_vnd.dropna() / 1e6
+        if values.empty:
+            for ax in axes[row]:
+                ax.text(0.5, 0.5, "No observed prices", ha="center", transform=ax.transAxes)
+            continue
+        color = "#2678A6" if category == CATEGORIES[0] else "#398269"
+        limit = values.quantile(0.99)
+        zoom = values.loc[values.le(limit)]
+        axes[row, 0].hist(values, bins=60, color=color, edgecolor="white")
+        axes[row, 0].set(
+            title=f"{LABELS[category]} — all {len(values):,} prices",
+            xlabel="Million VND/month (full range)",
+            ylabel="Listings",
+        )
+        axes[row, 1].hist(
+            zoom, bins=np.linspace(0, limit, 36), color=color, edgecolor="white"
+        )
+        axes[row, 1].axvline(
+            values.median(), color="#222222", linestyle="--",
+            label=f"Median = {values.median():g} million",
+        )
+        axes[row, 1].set(
+            title=f"Zoom ≤ P99 ({limit:g}m) — {len(zoom):,} shown; {len(values)-len(zoom)} above",
+            xlabel="Million VND/month (linear zoom)",
+            ylabel="Listings",
+            xlim=(0, limit),
+        )
+        axes[row, 1].legend(fontsize=8)
+        sns.boxplot(
+            x=values, ax=axes[row, 2], color=color, showfliers=True,
+            flierprops={"markersize": 3, "alpha": 0.35},
+        )
+        axes[row, 2].set(
+            title=f"All {len(values):,} prices — boxplot",
+            xscale="log", xlabel="Million VND/month (log)", ylabel="",
+        )
+    return save(
+        fig, "11_price_histogram_boxplot",
+        "Left and boxplot retain all eligible prices. Middle only zooms to P99; no rows are deleted from the data.\n"
+        "Box: median and Q25–Q75; dots outside whiskers are not automatically data errors.",
+        root,
+    )
+
+
+def plot_numeric_distributions(df, root):
+    fig, axes = plt.subplots(3, 2, figsize=(12, 10))
+    fields = ["area_analysis_m2", "bedrooms_analysis", "toilets_analysis"]
+    labels = ["Usable area (m²)", "Separate bedrooms (0 = studio)", "Bathrooms / WC"]
+    for column, (category, numeric) in enumerate(numeric_eda_groups(df)):
+        color = "#2678A6" if column == 0 else "#398269"
+        for row, (field, label) in enumerate(zip(fields, labels)):
+            values = numeric[field].dropna()
+            ax = axes[row, column]
+            if values.empty:
+                ax.text(0.5, 0.5, "No observed values", ha="center", transform=ax.transAxes)
+            elif field == "area_analysis_m2":
+                ax.hist(values, bins=40, color=color, edgecolor="white")
+            else:
+                counts = values.value_counts().sort_index()
+                bars = ax.bar(counts.index, counts.values, color=color)
+                ax.bar_label(bars, fontsize=9, padding=2)
+                ax.set_xticks(counts.index)
+                ax.margins(y=0.2)
+            ax.set(
+                title=f"{LABELS[category]} — known {len(values):,}/{len(numeric):,}",
+                xlabel=label, ylabel="Listings",
+            )
+    return save(
+        fig, "12_numeric_distributions",
+        "Audited fields in the eligible monthly-price set. Unknown values omitted separately for each panel.\n"
+        "Missing bedrooms are not converted to studio; missing WC values are not filled with zero.",
+        root,
+    )
+
+
+def plot_numeric_correlations(df, root):
+    tables = correlation_tables(df)
+    destination = Path(root) / "reports/tables"
+    destination.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+    max_n = max(int(values["n_pairs"].to_numpy().max()) for values in tables.values())
+    for row, category in enumerate(CATEGORIES):
+        for column, method in enumerate(["pearson", "spearman", "n_pairs"]):
+            values = tables[category][method]
+            values.to_csv(destination / f"correlation_{category}_{method}.csv")
+            display = values.copy()
+            display.index = NUMERIC_EDA_LABELS
+            display.columns = NUMERIC_EDA_LABELS
+            ax = axes[row, column]
+            if method == "n_pairs":
+                sns.heatmap(
+                    display, annot=True, fmt="d", vmin=0, vmax=max_n,
+                    cmap="Blues", ax=ax, cbar_kws={"label": "Observed pairs"},
+                )
+            else:
+                ax.set_facecolor("#eeeeee")
+                sns.heatmap(
+                    display, annot=True, fmt=".2f", vmin=-1, vmax=1, center=0,
+                    cmap="coolwarm", mask=display.isna(), ax=ax,
+                )
+                for y, x in np.argwhere(display.isna().to_numpy()):
+                    ax.text(x + 0.5, y + 0.5, "—", ha="center", va="center", color="#555555")
+            ax.set(title=f"{LABELS[category]} — {method.replace('_', ' ').title()}")
+    return save(
+        fig, "13_numeric_correlations",
+        f"Each cell uses its own observed pairs in the eligible price set, separately by category; no imputation.\n"
+        f"—: fewer than {CORRELATION_MIN_PAIRS} pairs or no variation. Correlation is not causation or model accuracy.",
+        root,
+    )
+
+
+def plot_numeric_pairs(df, root):
+    outputs = []
+    labels = ["Rent (million VND, log)", "Area (m², log)", "Bedrooms", "WC"]
+    for category, numeric in numeric_eda_groups(df):
+        data = numeric.copy()
+        data["price_month_vnd"] = data.price_month_vnd / 1e6
+        fig, axes = plt.subplots(4, 4, figsize=(12, 12))
+        for row, yfield in enumerate(NUMERIC_EDA_COLS):
+            for column, xfield in enumerate(NUMERIC_EDA_COLS):
+                ax = axes[row, column]
+                logarithmic_x = column < 2
+                if row == column:
+                    values = data[xfield].dropna()
+                    if len(values):
+                        if logarithmic_x and values.max() > values.min():
+                            bins = np.geomspace(values.min(), values.max(), 26)
+                        elif not logarithmic_x:
+                            bins = np.arange(values.min() - 0.5, values.max() + 1.5)
+                        else:
+                            bins = 1
+                        ax.hist(values, bins=bins, color="#467B74")
+                    ax.text(0.04, 0.92, f"n={len(values)}", transform=ax.transAxes, fontsize=8)
+                else:
+                    pair = data[[xfield, yfield]].dropna()
+                    if len(pair) >= CORRELATION_MIN_PAIRS:
+                        ax.scatter(pair[xfield], pair[yfield], s=7, alpha=0.22, color="#75618c")
+                        ax.text(0.04, 0.92, f"n={len(pair)}", transform=ax.transAxes, fontsize=8)
+                    else:
+                        ax.text(0.5, 0.5, f"n={len(pair)}\nBelow {CORRELATION_MIN_PAIRS} pairs",
+                                ha="center", va="center", transform=ax.transAxes, fontsize=9)
+                    if row < 2:
+                        ax.set_yscale("log")
+                        ax.yaxis.set_major_locator(LogLocator(base=10, numticks=4))
+                        ax.yaxis.set_major_formatter(LogFormatterMathtext())
+                        ax.yaxis.set_minor_formatter(NullFormatter())
+                    else:
+                        ax.yaxis.set_major_locator(MaxNLocator(integer=True, nbins=4))
+                if logarithmic_x:
+                    ax.set_xscale("log")
+                    ax.xaxis.set_major_locator(LogLocator(base=10, numticks=4))
+                    ax.xaxis.set_major_formatter(LogFormatterMathtext())
+                    ax.xaxis.set_minor_formatter(NullFormatter())
+                else:
+                    ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=4))
+                if row == 3:
+                    ax.set_xlabel(labels[column], fontsize=9)
+                if column == 0:
+                    ax.set_ylabel(
+                        labels[row] + ("\n(diagonal: listings)" if row == 0 else ""),
+                        fontsize=9,
+                    )
+                ax.tick_params(labelsize=8)
+        fig.suptitle(f"{LABELS[category]} — pairwise observed numeric relationships", fontsize=15)
+        name = "14_numeric_pairs_apartments" if category == CATEGORIES[0] else "15_numeric_pairs_rooms"
+        outputs.append(save(
+            fig, name,
+            "Columns are X, rows are Y; diagonal panels show each variable's distribution. Each panel uses its own observed cases.\n"
+            f"Rent and area use log axes; bedrooms/WC keep zero where known. Below {CORRELATION_MIN_PAIRS} pairs: counts only.",
+            root,
+        ))
+    return outputs
+
+
 def generate_figures(df, root=ROOT):
     setup()
     price = df[df.include_price]
     return [
         plot_composition(df, root),
         plot_missing(df, root),
+        plot_missing_comparison(df, root),
         plot_distributions(
             price,
             "price_million",
@@ -497,6 +818,10 @@ def generate_figures(df, root=ROOT):
             price, "furniture_analysis", "09_furniture_price", root, furniture=True
         ),
         plot_sources(price, root),
+        plot_price_histograms(df, root),
+        plot_numeric_distributions(df, root),
+        plot_numeric_correlations(df, root),
+        *plot_numeric_pairs(df, root),
     ]
 
 
