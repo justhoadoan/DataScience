@@ -93,6 +93,19 @@ class ModelService:
             != self.metadata["model_sha256"]
         ):
             raise ValueError("Model artifact checksum mismatch")
+        # Older bundles kept district-only project choices. A pinned supplement
+        # adds ward links without rewriting their archived training metadata.
+        locations = read_json(bundle / "project_wards.json")
+        if locations is not None:
+            if (
+                locations["model_version"] != self.metadata["version"]
+                or locations["model_sha256"] != self.metadata["model_sha256"]
+            ):
+                raise ValueError("Project locations do not match the model bundle")
+            for project in self.metadata.get("property_options", {}).get("projects", []):
+                project.setdefault(
+                    "ward_keys", locations["projects"].get(project["value"], [])
+                )
         for name, expected in self.metadata["input"]["versions"].items():
             if version(name) != expected:
                 raise ValueError(f"Model dependency mismatch: {name}")
@@ -206,6 +219,9 @@ class ModelService:
                     r["value"]
                     for r in options.get("projects", [])
                     if district in r["districts"]
+                    and payload.category == "can_ho_chung_cu"
+                    and payload.ward_key != "Unknown"
+                    and payload.ward_key in r.get("ward_keys", [])
                 ],
             ),
         ]:
@@ -217,7 +233,11 @@ class ModelService:
                     detail=[
                         {
                             "loc": ["body", field],
-                            "msg": "Choose an available option for the current model and district.",
+                            "msg": (
+                                "Choose a project listed for the selected ward, or leave it unspecified."
+                                if field == "project_id"
+                                else "Choose a ward listed for the selected district, or leave it unspecified."
+                            ),
                         }
                     ],
                 )

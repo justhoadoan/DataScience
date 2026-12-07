@@ -12,7 +12,12 @@ export type Schema = {
   optional: string[];
   property_options?: {
     wards?: { value: string; label: string; district: string }[];
-    projects?: { value: string; label: string; districts: string[] }[];
+    projects?: {
+      value: string;
+      label: string;
+      districts: string[];
+      ward_keys?: string[];
+    }[];
     bathrooms?: number[];
   };
   valuation_date?: {

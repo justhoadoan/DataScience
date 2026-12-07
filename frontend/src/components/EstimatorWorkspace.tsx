@@ -40,6 +40,22 @@ export default function EstimatorWorkspace({
   const bedroomUsed = fields.includes("bedrooms_analysis");
   const sparseBedrooms =
     model?.feature_schema.includes("bedrooms_analysis") && !bedroomUsed;
+  const showProject =
+    draft.category === "can_ho_chung_cu" &&
+    !!schema?.optional.includes("project_id");
+  const projects =
+    schema?.property_options?.projects?.filter(
+      (project) =>
+        project.districts.includes(draft.district) &&
+        project.ward_keys?.includes(draft.ward_key),
+    ) || [];
+  const projectHelp = !draft.district
+    ? "Choose a district and ward to see projects."
+    : draft.ward_key === "Unknown"
+      ? "Choose a ward to see projects."
+      : projects.length
+        ? "Projects listed in the selected ward."
+        : "No projects in our data for this ward. You can still get an estimate.";
   return (
     <>
       <div className="screen-heading">
@@ -239,12 +255,17 @@ export default function EstimatorWorkspace({
               </div>
             )}
             {schema?.optional.some((field) =>
-              ["ward_key", "project_id", "bathrooms"].includes(field),
+              ["ward_key", "bathrooms"].includes(field) ||
+              (field === "project_id" && showProject),
             ) && (
               <details className="property-details">
                 <summary>
                   More property details <span>Optional</span>
-                  <small>Ward, development and bathrooms</small>
+                  <small>
+                    {showProject
+                      ? "Ward, project and bathrooms"
+                      : "Ward and bathrooms"}
+                  </small>
                 </summary>
                 <div className="form-grid">
                   {schema?.optional.includes("ward_key") && (
@@ -286,10 +307,10 @@ export default function EstimatorWorkspace({
                       )}
                     </div>
                   )}
-                  {schema?.optional.includes("project_id") && (
+                  {showProject && (
                     <div className="field">
                       <label htmlFor="project_id">
-                        Development{" "}
+                        Project / development{" "}
                         <span className="optional-label">Optional</span>
                       </label>
                       <div className="select-wrap">
@@ -297,27 +318,34 @@ export default function EstimatorWorkspace({
                           id="project_id"
                           value={draft.project_id}
                           onChange={(e) => update("project_id", e.target.value)}
-                          disabled={!draft.district}
+                          disabled={
+                            !draft.district ||
+                            draft.ward_key === "Unknown" ||
+                            !projects.length
+                          }
                           aria-invalid={!!errors.project_id}
                           aria-describedby={
-                            errors.project_id ? "project-id-error" : undefined
+                            errors.project_id
+                              ? "project-help project-id-error"
+                              : "project-help"
                           }
                         >
                           <option value="Unknown">
-                            Not specified / no development
+                            {draft.ward_key === "Unknown"
+                              ? "Choose a ward first"
+                              : "Not specified"}
                           </option>
-                          {schema.property_options?.projects
-                            ?.filter((p) =>
-                              p.districts.includes(draft.district),
-                            )
-                            .map((p) => (
-                              <option key={p.value} value={p.value}>
-                                {p.label}
-                              </option>
-                            ))}
+                          {projects.map((p) => (
+                            <option key={p.value} value={p.value}>
+                              {p.label}
+                            </option>
+                          ))}
                         </select>
                         <ChevronDown size={15} />
                       </div>
+                      <p id="project-help" className="field-help">
+                        {projectHelp}
+                      </p>
                       {errors.project_id && (
                         <p
                           id="project-id-error"
@@ -396,9 +424,6 @@ export default function EstimatorWorkspace({
               </>
             )}
           </button>
-          <p className="form-footnote">
-            No name, phone number or exact address needed.
-          </p>
         </form>
         <div className="result-stack">
           <section

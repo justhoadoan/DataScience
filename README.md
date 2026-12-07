@@ -37,7 +37,9 @@ The container serves the app on [http://127.0.0.1:8000](http://127.0.0.1:8000), 
 
 ## What the app does
 
-**Rent estimator** accepts property type, district, usable area, bedrooms, furnishing and an estimate date. Ward/commune, development and bathrooms are available under More property details. Leave uncertain details unspecified; use zero bedrooms only for an explicit studio.
+**Rent estimator** accepts property type, district, usable area, bedrooms, furnishing and an estimate date. Ward/commune and bathrooms are available under More property details. Apartments also have an optional Project / development field. Leave uncertain details unspecified; use zero bedrooms only for an explicit studio.
+
+Choose a district, then a ward, then a project. The project list includes only recorded matches for the selected district and ward. Changing the district or ward clears the previous project. If a ward has no project choices, an estimate is still available with the project unspecified. Switching to Room hides the project field and clears its value.
 
 The estimate date defaults to today in Hanoi. The allowed window covers two complete calendar months before and after the current month. An accepted future date does not establish forecast accuracy. Dates beyond the model's observed data use its last learned price level.
 
@@ -49,7 +51,7 @@ Both views support Light, Dark and System appearance. The estimator retains subm
 
 ## The selected model
 
-The default app serves enriched model `45b83f36021b9ce9`, a pooled log-target histogram gradient boosting estimator with monotonic constraints on selected property inputs. It uses date, ward/commune, development and bathrooms alongside the core property features for both apartments and rooms. This artifact represents time as elapsed days; the cyclic-month representation belongs to a separate experiment.
+The default app serves enriched model `45b83f36021b9ce9`, a histogram gradient boosting estimator trained on apartments and rooms together. It predicts log rent and constrains predictions to be nondecreasing with area and bedrooms while other inputs stay fixed. Its nine input fields cover property type, district, area, bedrooms, furnishing, valuation date, ward/commune, project and bathrooms. Room requests use `Unknown` for project. This artifact represents time as elapsed days; the cyclic-month representation belongs to a separate experiment.
 
 `artifacts/registry.json` keeps two selections:
 
@@ -62,6 +64,8 @@ The serving resolver prefers `serving_model`. Removing that field restores champ
 
 The enriched bundle lives under `artifacts/models/`, so local and Docker startup use the same files. The service checks the model checksum, dependency versions and layout policy before loading it. Restart the backend after changing the selected bundle or its saved market export.
 
+The existing bundle includes `project_wards.json` to supplement its older district-only project choices. The service checks that this file matches the model version and checksum, then adds the ward associations in memory. The saved model and archived training metadata stay unchanged. New property-option exports include `ward_keys` directly. These associations come from project and ward values recorded together in apartment training rows; they are not a complete address directory.
+
 The selection preserves the model's saved experimental results. It does not record an automatic promotion or prove an accuracy gain. November labels have already informed development, so the chronological scores are retrospective. Estimates describe advertised monthly rent; agreed rent, service charges and individual property conditions may differ.
 
 ## API
@@ -69,13 +73,15 @@ The selection preserves the model's saved experimental results. It does not reco
 | Method and path | Returns |
 | --- | --- |
 | `GET /api/health` | Service status and loaded model version. |
-| `GET /api/schema` | Supported fields, location choices and date limits. |
+| `GET /api/schema` | Supported fields, wards, projects with their `ward_keys`, and date limits. |
 | `POST /api/predict` | Monthly rent estimate and its input/model context. |
 | `GET /api/model` | Feature schema, model version and saved evaluation metrics. |
 | `GET /api/market` | Overall and monthly market summaries. |
 | `GET /metrics` | Process request counts and durations. |
 
-The backend validates requests independently of the browser. Invalid inputs return 422; an unavailable model returns 503. The frontend cancels superseded requests and ignores obsolete responses so an older estimate cannot overwrite a newer one.
+The backend validates requests independently of the browser. A specified project requires an Apartment request and a matching ward in the selected district. Room requests must leave the project unspecified. Invalid inputs return 422 with field-specific errors; an unavailable model returns 503. The frontend cancels superseded requests and ignores obsolete responses so an older estimate cannot overwrite a newer one.
+
+For example, the bundled data associates Hoàng Thành Tower with Lê Đại Hành in Hai Bà Trưng. A request pairing that project with Bạch Mai is rejected. Both optional location fields can be left as `Unknown` when the user is unsure.
 
 ## Frontend development
 

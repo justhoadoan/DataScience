@@ -1,0 +1,668 @@
+{
+  "model_version": "45b83f36021b9ce9",
+  "model_sha256": "e9ce94046285b797bd4e45e7d57c3a04f93c6b33d0db49c040cfb4ac2adc02e4",
+  "source": {
+    "name": "training_model_inputs.csv.gz",
+    "sha256": "d14e0f68c09a8bedf536726a8519ab0ee9c01e31cf8f5b091ad31e7fba8c4a28",
+    "training_ids_sha256": "fe32d1e5051efe55ddc541893ea4d407ce08b2bd4639548e46fe4693101dd3b0",
+    "observations": 13354,
+    "method": "Apartment project and ward observed on the same training row; resolve ward display key by district and normalized name. No prices used."
+  },
+  "projects": {
+    "ciputra": [
+      "nhatot_ward_v1:ba dinh:ngoc khanh",
+      "nhatot_ward_v1:bac tu liem:co nhue 1",
+      "nhatot_ward_v1:tay ho:buoi",
+      "nhatot_ward_v1:tay ho:phu thuong",
+      "phongtro123_ward_v1:bac tu liem:dong ngac",
+      "phongtro123_ward_v1:tay ho:tay ho"
+    ],
+    "masteri_waterfront": [
+      "nhatot_ward_v1:gia lam:da ton",
+      "nhatot_ward_v1:long bien:bo de",
+      "nhatot_ward_v1:long bien:phuc dong",
+      "nhatot_ward_v1:long bien:thach ban"
+    ],
+    "masteri_west_heights": [
+      "nhatot_ward_v1:nam tu liem:cau dien",
+      "nhatot_ward_v1:nam tu liem:tay mo"
+    ],
+    "nhatot:name:a10-a14 nam trung yen": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:an lac - nam la khe": [
+      "nhatot_ward_v1:ha dong:quang trung"
+    ],
+    "nhatot:name:an lac - phung khoang": [
+      "nhatot_ward_v1:nam tu liem:trung van"
+    ],
+    "nhatot:name:anland lake view (anland 3)": [
+      "nhatot_ward_v1:ha dong:duong noi"
+    ],
+    "nhatot:name:athena complex": [
+      "nhatot_ward_v1:nam tu liem:phuong canh"
+    ],
+    "nhatot:name:b6 giang vo_the golden armor": [
+      "alonhadat_ward_v1:ba dinh:giang vo"
+    ],
+    "nhatot:name:berriver long bien": [
+      "nhatot_ward_v1:long bien:bo de"
+    ],
+    "nhatot:name:binh vuong tower": [
+      "nhatot_ward_v1:ha dong:quang trung"
+    ],
+    "nhatot:name:bluegem tower": [
+      "nhatot_ward_v1:thanh tri:tu hiep"
+    ],
+    "nhatot:name:booyoung": [
+      "nhatot_ward_v1:ha dong:mo lao"
+    ],
+    "nhatot:name:brg diamond residence": [
+      "nhatot_ward_v1:thanh xuan:nhan chinh"
+    ],
+    "nhatot:name:c37 bo cong an - bac ha tower": [
+      "nhatot_ward_v1:nam tu liem:trung van"
+    ],
+    "nhatot:name:capital elite": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:chelsea residences": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:chung cu 113 trung kinh": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:chung cu 137 nguyen ngoc vu": [
+      "nhatot_ward_v1:cau giay:trung hoa"
+    ],
+    "nhatot:name:chung cu 15–17 ngoc khanh": [
+      "alonhadat_ward_v1:ba dinh:giang vo"
+    ],
+    "nhatot:name:chung cu 183 hoang van thai": [
+      "nhatot_ward_v1:thanh xuan:khuong trung"
+    ],
+    "nhatot:name:chung cu 187 tay son": [
+      "nhatot_ward_v1:dong da:quang trung"
+    ],
+    "nhatot:name:chung cu 671 hoang hoa tham": [
+      "nhatot_ward_v1:ba dinh:lieu giai"
+    ],
+    "nhatot:name:chung cu 96 dinh cong": [
+      "nhatot_ward_v1:thanh xuan:phuong liet"
+    ],
+    "nhatot:name:chung cu b4 - b14 kim lien": [
+      "nhatot_ward_v1:dong da:kim lien"
+    ],
+    "nhatot:name:chung cu c1 c2 xuan dinh": [
+      "nhatot_ward_v1:bac tu liem:xuan dinh"
+    ],
+    "nhatot:name:chung cu c1 thanh cong": [
+      "nhatot_ward_v1:ba dinh:thanh cong"
+    ],
+    "nhatot:name:chung cu c14 bo cong an": [
+      "nhatot_ward_v1:nam tu liem:trung van"
+    ],
+    "nhatot:name:chung cu c14 bo quoc phong (phong khong khong quan)": [
+      "nhatot_ward_v1:hoang mai:dinh cong"
+    ],
+    "nhatot:name:chung cu c6 my dinh": [
+      "nhatot_ward_v1:nam tu liem:xuan phuong"
+    ],
+    "nhatot:name:chung cu ct12 kim van - kim lu (toa a)": [
+      "nhatot_ward_v1:hoang mai:dai kim"
+    ],
+    "nhatot:name:chung cu ct36 xuan la": [
+      "nhatot_ward_v1:tay ho:xuan la"
+    ],
+    "nhatot:name:chung cu ct5-ct6 le duc tho": [
+      "nhatot_ward_v1:nam tu liem:my dinh 1"
+    ],
+    "nhatot:name:chung cu ct9 dang xa": [
+      "nhatot_ward_v1:gia lam:dang xa"
+    ],
+    "nhatot:name:chung cu d2 giang vo": [
+      "alonhadat_ward_v1:ba dinh:giang vo"
+    ],
+    "nhatot:name:chung cu dai thanh": [
+      "nhatot_ward_v1:thanh tri:ta thanh oai"
+    ],
+    "nhatot:name:chung cu dolphin plaza": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:chung cu dong do": [
+      "nhatot_ward_v1:cau giay:nghia do"
+    ],
+    "nhatot:name:chung cu e3b vu pham ham (yen hoa)": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:chung cu han jardin": [
+      "nhatot_ward_v1:bac tu liem:xuan tao"
+    ],
+    "nhatot:name:chung cu hancom": [
+      "nhatot_ward_v1:tay ho:xuan la"
+    ],
+    "nhatot:name:chung cu hoc vien ktqs 60 hoang quoc viet": [
+      "nhatot_ward_v1:cau giay:nghia do"
+    ],
+    "nhatot:name:chung cu khu 7,2 hecta vinh phuc ba dinh ha noi": [
+      "nhatot_ward_v1:ba dinh:vinh phuc"
+    ],
+    "nhatot:name:chung cu n07 thanh binh": [
+      "nhatot_ward_v1:cau giay:dich vong"
+    ],
+    "nhatot:name:chung cu n09b1 dich vong": [
+      "nhatot_ward_v1:cau giay:dich vong"
+    ],
+    "nhatot:name:chung cu nam xa la": [
+      "nhatot_ward_v1:ha dong:phuc la"
+    ],
+    "nhatot:name:chung cu packexim": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:chung cu riverside tower (79 thanh dam)": [
+      "nhatot_ward_v1:hoang mai:thanh tri"
+    ],
+    "nhatot:name:chung cu sails tower (chung cu song nhue)": [
+      "nhatot_ward_v1:ha dong:kien hung"
+    ],
+    "nhatot:name:chung cu t&t riverview": [
+      "nhatot_ward_v1:hoang mai:vinh hung"
+    ],
+    "nhatot:name:chung cu the wisteria": [
+      "nhatot_ward_v1:hoai duc:di trach"
+    ],
+    "nhatot:name:chung cu vien 103": [
+      "nhatot_ward_v1:thanh tri:tan trieu"
+    ],
+    "nhatot:name:chung cu x2 dai kim": [
+      "nhatot_ward_v1:hoang mai:dai kim"
+    ],
+    "nhatot:name:ct4 vimeco ii": [
+      "nhatot_ward_v1:cau giay:trung hoa"
+    ],
+    "nhatot:name:d'capitale": [
+      "nhatot_ward_v1:cau giay:trung hoa"
+    ],
+    "nhatot:name:d'eldorado": [
+      "nhatot_ward_v1:tay ho:xuan la"
+    ],
+    "nhatot:name:diamond flower tower": [
+      "nhatot_ward_v1:thanh xuan:nhan chinh"
+    ],
+    "nhatot:name:discovery complex": [
+      "nhatot_ward_v1:cau giay:dich vong"
+    ],
+    "nhatot:name:dong phat parkview tower": [
+      "nhatot_ward_v1:hoang mai:vinh hung"
+    ],
+    "nhatot:name:dreamland bonanza 23 duy tan": [
+      "nhatot_ward_v1:cau giay:dich vong hau"
+    ],
+    "nhatot:name:eco city viet hung": [
+      "nhatot_ward_v1:long bien:giang bien"
+    ],
+    "nhatot:name:eco dream": [
+      "nhatot_ward_v1:thanh tri:tan trieu"
+    ],
+    "nhatot:name:ecohome 1": [
+      "phongtro123_ward_v1:bac tu liem:dong ngac"
+    ],
+    "nhatot:name:ecolife capitol": [
+      "nhatot_ward_v1:nam tu liem:trung van"
+    ],
+    "nhatot:name:endless skyline west lake": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:eurowindow multi complex": [
+      "nhatot_ward_v1:cau giay:trung hoa"
+    ],
+    "nhatot:name:eurowindow riverpark": [
+      "nhatot_ward_v1:dong anh:dong hoi"
+    ],
+    "nhatot:name:five star kim giang": [
+      "nhatot_ward_v1:thanh xuan:kim giang"
+    ],
+    "nhatot:name:flc complex 36 pham hung": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:flc garden city dai mo": [
+      "nhatot_ward_v1:nam tu liem:dai mo"
+    ],
+    "nhatot:name:flc green home 18 pham hung": [
+      "nhatot_ward_v1:nam tu liem:my dinh 1"
+    ],
+    "nhatot:name:gamuda city (gamuda gardens)": [
+      "nhatot_ward_v1:hoang mai:yen so"
+    ],
+    "nhatot:name:gelexia riverside": [
+      "nhatot_ward_v1:hoang mai:yen so"
+    ],
+    "nhatot:name:gemek premium": [
+      "nhatot_ward_v1:hoai duc:an khanh"
+    ],
+    "nhatot:name:golden field my dinh": [
+      "nhatot_ward_v1:nam tu liem:my dinh 1"
+    ],
+    "nhatot:name:golden land": [
+      "nhatot_ward_v1:thanh xuan:thanh xuan trung"
+    ],
+    "nhatot:name:golden palace": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:golden park tower": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:green park tran thu do": [
+      "nhatot_ward_v1:hoang mai:dai kim"
+    ],
+    "nhatot:name:green stars": [
+      "nhatot_ward_v1:bac tu liem:co nhue 1"
+    ],
+    "nhatot:name:ha noi garden city": [
+      "nhatot_ward_v1:long bien:thach ban"
+    ],
+    "nhatot:name:hamilton complex (tan hong ha tower)": [
+      "nhatot_ward_v1:thanh xuan:khuong trung"
+    ],
+    "nhatot:name:hateco hoang mai": [
+      "nhatot_ward_v1:hoang mai:yen so"
+    ],
+    "nhatot:name:hd mon city": [
+      "nhatot_ward_v1:nam tu liem:my dinh 1"
+    ],
+    "nhatot:name:helios tower 75 tam trinh": [
+      "nhatot_ward_v1:hoang mai:mai dong"
+    ],
+    "nhatot:name:hh1 linh dam": [
+      "nhatot_ward_v1:hoang mai:hoang liet"
+    ],
+    "nhatot:name:hh2 - bac ha": [
+      "nhatot_ward_v1:nam tu liem:trung van"
+    ],
+    "nhatot:name:hh2 linh dam": [
+      "nhatot_ward_v1:hoang mai:hoang liet"
+    ],
+    "nhatot:name:hh3 linh dam": [
+      "nhatot_ward_v1:hoang mai:hoang liet"
+    ],
+    "nhatot:name:hoa binh green city minh khai": [
+      "nhatot_ward_v1:hai ba trung:vinh tuy"
+    ],
+    "nhatot:name:hoang ngan plaza": [
+      "nhatot_ward_v1:cau giay:trung hoa"
+    ],
+    "nhatot:name:hoang thanh tower": [
+      "nhatot_ward_v1:hai ba trung:le dai hanh"
+    ],
+    "nhatot:name:hong ha eco city": [
+      "nhatot_ward_v1:thanh tri:tu hiep"
+    ],
+    "nhatot:name:hong ha tower": [
+      "nhatot_ward_v1:hoang mai:thinh liet"
+    ],
+    "nhatot:name:hpc landmark 105": [
+      "nhatot_ward_v1:ha dong:la khe"
+    ],
+    "nhatot:name:hyundai hillstate": [
+      "nhatot_ward_v1:ha dong:ha cau"
+    ],
+    "nhatot:name:icid complex le trong tan": [
+      "nhatot_ward_v1:ha dong:duong noi"
+    ],
+    "nhatot:name:imperia garden": [
+      "nhatot_ward_v1:thanh xuan:thanh xuan trung"
+    ],
+    "nhatot:name:imperia sola park": [
+      "nhatot_ward_v1:nam tu liem:tay mo"
+    ],
+    "nhatot:name:imperial plaza (360 giai phong)": [
+      "nhatot_ward_v1:thanh xuan:phuong liet"
+    ],
+    "nhatot:name:intracom 8 ( intracom riverside)": [
+      "nhatot_ward_v1:dong anh:vinh ngoc"
+    ],
+    "nhatot:name:iris garden": [
+      "nhatot_ward_v1:nam tu liem:my dinh 1"
+    ],
+    "nhatot:name:jsc 34-khuat duy tien": [
+      "nhatot_ward_v1:thanh xuan:nhan chinh"
+    ],
+    "nhatot:name:kdt lang quoc te thang long": [
+      "nhatot_ward_v1:cau giay:dich vong"
+    ],
+    "nhatot:name:kham thien building": [
+      "nhatot_ward_v1:dong da:tho quan"
+    ],
+    "nhatot:name:khu do thi dai kim": [
+      "nhatot_ward_v1:hoang mai:dai kim"
+    ],
+    "nhatot:name:khu do thi hoang van thu": [
+      "nhatot_ward_v1:hoang mai:hoang van thu"
+    ],
+    "nhatot:name:khu do thi kim van - kim lu (golden silk)": [
+      "nhatot_ward_v1:hoang mai:dai kim"
+    ],
+    "nhatot:name:khu do thi me tri ha": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:khu do thi me tri thuong": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:khu do thi moi dich vong": [
+      "nhatot_ward_v1:cau giay:dich vong"
+    ],
+    "nhatot:name:khu do thi moi dinh cong": [
+      "nhatot_ward_v1:hoang mai:dinh cong"
+    ],
+    "nhatot:name:khu do thi moi phap van - tu hiep": [
+      "nhatot_ward_v1:hoang mai:hoang liet"
+    ],
+    "nhatot:name:khu do thi moi phung khoang": [
+      "nhatot_ward_v1:thanh xuan:thanh xuan bac"
+    ],
+    "nhatot:name:khu do thi moi resco": [
+      "nhatot_ward_v1:bac tu liem:co nhue 2"
+    ],
+    "nhatot:name:khu do thi moi tan tay do": [
+      "nhatot_ward_v1:dan phuong:tan lap"
+    ],
+    "nhatot:name:khu do thi moi xa la": [
+      "nhatot_ward_v1:ha dong:phuc la"
+    ],
+    "nhatot:name:khu do thi moi yen hoa": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:khu do thi my dinh ii": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:khu do thi my dinh song da - sudico": [
+      "nhatot_ward_v1:nam tu liem:my dinh 1"
+    ],
+    "nhatot:name:khu do thi nam trung yen": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:khu do thi phu lam": [
+      "nhatot_ward_v1:ha dong:phu lam"
+    ],
+    "nhatot:name:khu do thi sai dong": [
+      "nhatot_ward_v1:long bien:sai dong"
+    ],
+    "nhatot:name:khu do thi trung hoa nhan chinh": [
+      "nhatot_ward_v1:cau giay:trung hoa"
+    ],
+    "nhatot:name:khu do thi viet hung": [
+      "nhatot_ward_v1:long bien:duc giang"
+    ],
+    "nhatot:name:khu do thi vinhomes times city": [
+      "nhatot_ward_v1:hai ba trung:vinh tuy"
+    ],
+    "nhatot:name:khu ngoai giao doan": [
+      "nhatot_ward_v1:bac tu liem:xuan dinh"
+    ],
+    "nhatot:name:khu nha o hao nam": [
+      "nhatot_ward_v1:dong da:cat linh"
+    ],
+    "nhatot:name:khu nha o hung thinh": [
+      "nhatot_ward_v1:ha dong:kien hung"
+    ],
+    "nhatot:name:khu nha o thach ban": [
+      "nhatot_ward_v1:long bien:thach ban"
+    ],
+    "nhatot:name:khu tap the nam dong": [
+      "nhatot_ward_v1:dong da:nam dong"
+    ],
+    "nhatot:name:khu tap the vinh ho": [
+      "nhatot_ward_v1:dong da:thinh quang"
+    ],
+    "nhatot:name:king palace 108 nguyen trai": [
+      "nhatot_ward_v1:thanh xuan:thuong dinh"
+    ],
+    "nhatot:name:licogi 13 tower": [
+      "nhatot_ward_v1:thanh xuan:nhan chinh"
+    ],
+    "nhatot:name:lieu giai tower": [
+      "nhatot_ward_v1:ba dinh:cong vi"
+    ],
+    "nhatot:name:loc ninh singashine": [
+      "nhatot_ward_v1:chuong my:thi tran chuc son"
+    ],
+    "nhatot:name:louis city": [
+      "nhatot_ward_v1:nam tu liem:dai mo"
+    ],
+    "nhatot:name:lumi hanoi": [
+      "nhatot_ward_v1:nam tu liem:tay mo"
+    ],
+    "nhatot:name:luxury park view yen hoa cau giay": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "nhatot:name:mandarin garden 2": [
+      "nhatot_ward_v1:hoang mai:tan mai"
+    ],
+    "nhatot:name:mhd trung van": [
+      "nhatot_ward_v1:nam tu liem:trung van"
+    ],
+    "nhatot:name:mipec xuan thuy": [
+      "nhatot_ward_v1:cau giay:dich vong hau"
+    ],
+    "nhatot:name:mon city": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:mulberry lane": [
+      "nhatot_ward_v1:ha dong:mo lao"
+    ],
+    "nhatot:name:my dinh plaza 2": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:my son tower": [
+      "nhatot_ward_v1:thanh xuan:thanh xuan trung"
+    ],
+    "nhatot:name:n01-t1 ngoai giao doan (lac hong lotus 2)": [
+      "nhatot_ward_v1:bac tu liem:xuan tao"
+    ],
+    "nhatot:name:n03-t6 ngoai giao doan": [
+      "nhatot_ward_v1:bac tu liem:xuan tao"
+    ],
+    "nhatot:name:newtaco lai xa": [
+      "nhatot_ward_v1:hoai duc:kim chung"
+    ],
+    "nhatot:name:ngoc ha villas": [
+      "nhatot_ward_v1:ba dinh:ngoc ha"
+    ],
+    "nhatot:name:nha o xa hoi trung van": [
+      "nhatot_ward_v1:nam tu liem:trung van"
+    ],
+    "nhatot:name:nhs phuong canh residence": [
+      "nhatot_ward_v1:nam tu liem:phuong canh"
+    ],
+    "nhatot:name:osaka complex": [
+      "nhatot_ward_v1:hoang mai:hoang liet"
+    ],
+    "nhatot:name:park kiara": [
+      "nhatot_ward_v1:ha dong:la khe"
+    ],
+    "nhatot:name:pentstudio": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:rice city song hong": [
+      "nhatot_ward_v1:long bien:thuong thanh"
+    ],
+    "nhatot:name:rose town": [
+      "nhatot_ward_v1:hoang mai:hoang liet"
+    ],
+    "nhatot:name:ruby ct3 (ruby city long bien)": [
+      "nhatot_ward_v1:long bien:giang bien"
+    ],
+    "nhatot:name:samsora premier": [
+      "nhatot_ward_v1:ha dong:yet kieu"
+    ],
+    "nhatot:name:season avenue": [
+      "nhatot_ward_v1:ha dong:mo lao"
+    ],
+    "nhatot:name:sky central - 176 dinh cong": [
+      "nhatot_ward_v1:hoang mai:dinh cong"
+    ],
+    "nhatot:name:sme hoang gia": [
+      "nhatot_ward_v1:ha dong:nguyen trai"
+    ],
+    "nhatot:name:star tower 283 khuong trung": [
+      "nhatot_ward_v1:thanh xuan:khuong trung"
+    ],
+    "nhatot:name:sun grand city": [
+      "nhatot_ward_v1:tay ho:thuy khue"
+    ],
+    "nhatot:name:sun square": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:sunshine city": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:sunshine golden river": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:sunshine riverside": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:tan viet tower": [
+      "nhatot_ward_v1:hoai duc:duc thuong"
+    ],
+    "nhatot:name:tay ho river view": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:tay nam ho linh dam": [
+      "nhatot_ward_v1:hoang mai:hoang liet"
+    ],
+    "nhatot:name:thanh binh garden": [
+      "nhatot_ward_v1:hoang mai:dinh cong"
+    ],
+    "nhatot:name:thanh ha cienco 5 muong thanh(kdt moi thanh ha)": [
+      "nhatot_ward_v1:ha dong:kien hung"
+    ],
+    "nhatot:name:thanh pho giao luu": [
+      "nhatot_ward_v1:bac tu liem:co nhue 1"
+    ],
+    "nhatot:name:the 6th element (chung cu c51 bo cong an)": [
+      "nhatot_ward_v1:tay ho:xuan la"
+    ],
+    "nhatot:name:the garden hill": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:the matrix one": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:the sun hh1 me tri ha": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:the terra an hung": [
+      "nhatot_ward_v1:ha dong:la khe"
+    ],
+    "nhatot:name:the two residence - gamuda garden": [
+      "nhatot_ward_v1:hoang mai:yen so"
+    ],
+    "nhatot:name:the vesta": [
+      "nhatot_ward_v1:ha dong:phu lam"
+    ],
+    "nhatot:name:the zei my dinh": [
+      "nhatot_ward_v1:nam tu liem:my dinh 2"
+    ],
+    "nhatot:name:the zenpark": [
+      "nhatot_ward_v1:gia lam:duong xa"
+    ],
+    "nhatot:name:tht new city": [
+      "nhatot_ward_v1:hoai duc:kim chung"
+    ],
+    "nhatot:name:to hop 310 minh khai": [
+      "nhatot_ward_v1:hai ba trung:minh khai"
+    ],
+    "nhatot:name:toa nha 282 linh nam": [
+      "nhatot_ward_v1:hoang mai:linh nam"
+    ],
+    "nhatot:name:toa nha d11 sunrise building": [
+      "nhatot_ward_v1:cau giay:dich vong hau"
+    ],
+    "nhatot:name:toa nha hon hop vuon dao": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:toa nha licogi 12": [
+      "nhatot_ward_v1:hoang mai:dai kim"
+    ],
+    "nhatot:name:udic westlake tay ho": [
+      "nhatot_ward_v1:tay ho:phu thuong"
+    ],
+    "nhatot:name:usilk city": [
+      "nhatot_ward_v1:ha dong:la khe"
+    ],
+    "nhatot:name:van phu victoria": [
+      "nhatot_ward_v1:ha dong:phu la"
+    ],
+    "nhatot:name:viet duc complex": [
+      "nhatot_ward_v1:thanh xuan:nhan chinh"
+    ],
+    "nhatot:name:vinaconex 7": [
+      "nhatot_ward_v1:nam tu liem:cau dien"
+    ],
+    "nhatot:name:vinhomes gardenia": [
+      "nhatot_ward_v1:nam tu liem:cau dien"
+    ],
+    "nhatot:name:vinhomes green bay": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:vinhomes green bay me tri": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:vinhomes metropolis": [
+      "nhatot_ward_v1:ba dinh:lieu giai"
+    ],
+    "nhatot:name:vinhomes skylake": [
+      "nhatot_ward_v1:nam tu liem:my dinh 1"
+    ],
+    "nhatot:name:vinhomes symphony": [
+      "alonhadat_ward_v1:long bien:phuc loi"
+    ],
+    "nhatot:name:vinhomes times city - park hill": [
+      "nhatot_ward_v1:hai ba trung:minh khai"
+    ],
+    "nhatot:name:vinhomes west point": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:viwaseen tower": [
+      "nhatot_ward_v1:thanh xuan:nhan chinh"
+    ],
+    "nhatot:name:vov me tri": [
+      "nhatot_ward_v1:nam tu liem:me tri"
+    ],
+    "nhatot:name:yen hoa sunshine": [
+      "alonhadat_ward_v1:cau giay:yen hoa"
+    ],
+    "ocean_park": [
+      "nhatot_ward_v1:dong da:phuong mai",
+      "nhatot_ward_v1:gia lam:co bi",
+      "nhatot_ward_v1:gia lam:da ton",
+      "nhatot_ward_v1:gia lam:dang xa",
+      "nhatot_ward_v1:gia lam:duong xa",
+      "nhatot_ward_v1:gia lam:phu dong",
+      "nhatot_ward_v1:gia lam:thi tran trau quy",
+      "nhatot_ward_v1:long bien:bo de",
+      "nhatot_ward_v1:long bien:ngoc thuy",
+      "nhatot_ward_v1:long bien:thach ban"
+    ],
+    "ocean_park_1": [
+      "nhatot_ward_v1:gia lam:da ton",
+      "nhatot_ward_v1:gia lam:thi tran trau quy"
+    ],
+    "royal_city": [
+      "alonhadat_ward_v1:thanh xuan:thanh xuan",
+      "nhatot_ward_v1:thanh xuan:thuong dinh"
+    ],
+    "smart_city": [
+      "nhatot_ward_v1:hoai duc:kim chung",
+      "nhatot_ward_v1:hoai duc:thi tran tram troi",
+      "nhatot_ward_v1:nam tu liem:cau dien",
+      "nhatot_ward_v1:nam tu liem:dai mo",
+      "nhatot_ward_v1:nam tu liem:my dinh 1",
+      "nhatot_ward_v1:nam tu liem:tay mo"
+    ],
+    "starlake": [
+      "phongtro123_ward_v1:tay ho:tay ho"
+    ]
+  }
+}

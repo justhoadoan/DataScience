@@ -62,12 +62,17 @@ export function useEstimate(schema: Schema | null) {
       ...(key === "district"
         ? { ward_key: "Unknown", project_id: "Unknown" }
         : {}),
-      ...(key === "category" ? { bathrooms: "" } : {}),
+      ...(key === "ward_key" ? { project_id: "Unknown" } : {}),
+      ...(key === "category"
+        ? { bathrooms: "", project_id: "Unknown" }
+        : {}),
     }));
     setErrors((current) => ({
       ...current,
       [key === "area" ? "area_m2" : key]: "",
       ...(key === "district" ? { ward_key: "", project_id: "" } : {}),
+      ...(key === "ward_key" ? { project_id: "" } : {}),
+      ...(key === "category" ? { bathrooms: "", project_id: "" } : {}),
     }));
   }
 
@@ -96,6 +101,18 @@ export function useEstimate(schema: Schema | null) {
         draft.valuation_date > valuationDates.max)
     )
       next.valuation_date = "Choose a valuation date within the allowed range.";
+    if (
+      draft.category === "can_ho_chung_cu" &&
+      draft.project_id !== "Unknown" &&
+      !schema?.property_options?.projects?.some(
+        (project) =>
+          project.value === draft.project_id &&
+          project.districts.includes(draft.district) &&
+          project.ward_keys?.includes(draft.ward_key),
+      )
+    )
+      next.project_id =
+        "Choose a project listed for the selected ward, or leave it unspecified.";
     setErrors(next);
     if (Object.keys(next).length) {
       focusError(next);
@@ -105,7 +122,11 @@ export function useEstimate(schema: Schema | null) {
     const active = new AbortController();
     controller.current = active;
     const id = ++request.current;
-    const sent = { ...draft };
+    const sent = {
+      ...draft,
+      project_id:
+        draft.category === "can_ho_chung_cu" ? draft.project_id : "Unknown",
+    };
     setBusy(true);
     try {
       const response = await fetch("/api/predict", {
