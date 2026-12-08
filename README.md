@@ -2,6 +2,8 @@
 
 Hanoi Rent Insight estimates monthly asking rent for apartments and rooms in Hanoi. FastAPI runs the saved prediction model, and React provides the estimator and monthly market comparison.
 
+Live app: [hanoi-rent-insight.vercel.app](https://hanoi-rent-insight.vercel.app).
+
 ## Run the app
 
 Use Python 3.12, Node.js 22.12 or later, and npm. Run commands from the repository root.
@@ -34,6 +36,20 @@ docker compose up --build
 ```
 
 The container serves the app on [http://127.0.0.1:8000](http://127.0.0.1:8000), bound to the local machine. It includes the frontend and selected model bundle. Stop it with `docker compose down`.
+
+### Vercel
+
+Deploy from the repository root. Vercel uses Python 3.12, builds the React frontend and loads the FastAPI application exported by `app.py`. The estimator and market API share the frontend's domain.
+
+```bash
+npx vercel login
+npx vercel link --project hanoi-rent-insight
+npx vercel deploy --prod
+```
+
+The upload includes model `45b83f36021b9ce9` and its serving files. Collection data and experiment outputs stay local. The app starts from the saved bundle without crawling or retraining. Check `/api/health` after deployment to confirm the loaded model version.
+
+Git-triggered deployments are disabled in `vercel.json`; publish updates manually with the CLI.
 
 ## What the app does
 

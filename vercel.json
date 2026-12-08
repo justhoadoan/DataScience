@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "npm --prefix frontend ci && npm --prefix frontend run build",
+  "regions": ["sin1"],
+  "git": {
+    "deploymentEnabled": false
+  },
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{data/**,docs/**,reports/**,tests/**,notebooks/**,.work/**,.venv/**,frontend/node_modules/**,artifacts/temporal/**,artifacts/models/**/training_code/**,artifacts/models/**/training_ids.csv}"
+    }
+  }
+}
