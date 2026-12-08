@@ -18,11 +18,12 @@ def today_hanoi():
 
 
 def valuation_date_limits(today: date) -> tuple[date, date]:
+    """Allow the current calendar month and the following two months."""
     def month_start(offset):
         year, month = divmod(today.year * 12 + today.month - 1 + offset, 12)
         return date(year, month + 1, 1)
 
-    return month_start(-2), month_start(3) - timedelta(days=1)
+    return month_start(0), month_start(3) - timedelta(days=1)
 
 
 def parse_dates(values):

@@ -57,7 +57,7 @@ Git-triggered deployments are disabled in `vercel.json`; publish updates manuall
 
 Choose a district, then a ward, then a project. The project list includes only recorded matches for the selected district and ward. Changing the district or ward clears the previous project. If a ward has no project choices, an estimate is still available with the project unspecified. Switching to Room hides the project field and clears its value.
 
-The estimate date defaults to today in Hanoi. The allowed window covers two complete calendar months before and after the current month. An accepted future date does not establish forecast accuracy. Dates beyond the model's observed data use its last learned price level.
+The estimate date defaults to today in Hanoi. The allowed window starts on the first day of the current month and ends on the last day of the second following month. An accepted future date does not establish forecast accuracy. Dates beyond the model's observed data use its last learned price level.
 
 **Market overview** compares apartments and rooms across 13 posting months, November 2025 through November 2026. Selecting a month in the dropdown or chart updates the district table. The table shows median rent and the middle 50% of asking prices. Groups need at least ten observations to appear.
 
