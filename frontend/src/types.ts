@@ -67,6 +67,15 @@ export type Model = {
   selected_model: string;
   feature_schema: string[];
   benchmark: Score;
+  report_benchmark?: {
+    evaluation_kind: "retrospective_same_month_cross_validation";
+    input_count: number;
+    n: number;
+    folds: number;
+    months: number;
+    mae_vnd: number;
+    wape_pct: number;
+  };
   category_metrics: Record<Category, Score>;
   development_n: number;
   internal_test_n: number;

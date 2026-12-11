@@ -1,0 +1,13 @@
+{
+  "model_version": "45b83f36021b9ce9",
+  "model_sha256": "e9ce94046285b797bd4e45e7d57c3a04f93c6b33d0db49c040cfb4ac2adc02e4",
+  "evaluation": {
+    "evaluation_kind": "retrospective_same_month_cross_validation",
+    "input_count": 9,
+    "n": 9880,
+    "folds": 35,
+    "months": 9,
+    "mae_vnd": 1585982.464981004,
+    "wape_pct": 19.657191784526557
+  }
+}

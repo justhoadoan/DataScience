@@ -140,6 +140,21 @@ class ApiTests(TestCase):
             loose.json()["prediction_vnd_month"], exact.json()["prediction_vnd_month"]
         )
 
+    def test_reports_same_month_evaluation_separately(self):
+        response = self.client.get("/api/model")
+        self.assertEqual(response.status_code, 200)
+        model = response.json()
+        report = model["report_benchmark"]
+        self.assertEqual(report["evaluation_kind"], "retrospective_same_month_cross_validation")
+        self.assertEqual(
+            (report["input_count"], report["n"], report["folds"], report["months"]),
+            (9, 9880, 35, 9),
+        )
+        self.assertAlmostEqual(report["mae_vnd"], 1585982.464981004)
+        self.assertEqual(model["evaluation_kind"], "retrospective_chronological_development")
+        self.assertEqual(model["benchmark"]["n"], 9742)
+        self.assertAlmostEqual(model["benchmark"]["mae_vnd"], 2045349.2888211582)
+
     def test_invalid_inputs_are_rejected(self):
         self.assertEqual(
             self.predict(category="nha_tro", district="Paris", area_m2=20).status_code,
