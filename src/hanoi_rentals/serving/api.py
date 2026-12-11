@@ -106,6 +106,16 @@ class ModelService:
                 project.setdefault(
                     "ward_keys", locations["projects"].get(project["value"], [])
                 )
+        self.report_benchmark = None
+        report = read_json(bundle / "report_benchmark.json")
+        if report is not None:
+            if (
+                report["model_version"] == self.metadata["version"]
+                and report["model_sha256"] == self.metadata["model_sha256"]
+            ):
+                self.report_benchmark = report["evaluation"]
+            else:
+                LOGGER.warning("Ignoring report benchmark for a different model bundle")
         for name, expected in self.metadata["input"]["versions"].items():
             if version(name) != expected:
                 raise ValueError(f"Model dependency mismatch: {name}")
@@ -487,6 +497,8 @@ def create_app(root=None):
         response["preview_only"] = meta.get("preview_only", False)
         response["date_range"] = meta.get("date_range")
         response["evaluation_kind"] = meta.get("evaluation_kind", "frozen_benchmark")
+        if value.report_benchmark is not None:
+            response["report_benchmark"] = value.report_benchmark
         return response
 
     @app.get("/api/market")

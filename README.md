@@ -82,6 +82,16 @@ The enriched bundle lives under `artifacts/models/`, so local and Docker startup
 
 The existing bundle includes `project_wards.json` to supplement its older district-only project choices. The service checks that this file matches the model version and checksum, then adds the ward associations in memory. The saved model and archived training metadata stay unchanged. New property-option exports include `ward_keys` directly. These associations come from project and ward values recorded together in apartment training rows; they are not a complete address directory.
 
+The estimator's **Model evaluation** details and `GET /api/model` show the course report's HGB result, **1.586 million VND/month MAE** on 9,880 observations across 35 within-month folds. Each fold fits its own model on the same nine input attributes. The bundled checkpoint's retrospective chronological evaluation records **2.045 million VND/month MAE** on 9,742 scored observations.
+
+Reproduce the report benchmark with the team's prepared observation CSV.
+
+~~~powershell
+python -m hanoi_rentals.modeling.hgb9 .work/path-to/training_model_inputs.csv.gz
+~~~
+
+Add `--predictions .work/hgb9-monthly-predictions.csv` to save the held-out predictions.
+
 The selection preserves the model's saved experimental results. It does not record an automatic promotion or prove an accuracy gain. November labels have already informed development, so the chronological scores are retrospective. Estimates describe advertised monthly rent; agreed rent, service charges and individual property conditions may differ.
 
 ## API

@@ -1,7 +1,7 @@
 import { ArrowRight, Info, LoaderCircle, ChevronDown } from "lucide-react";
 import type { Schema, Model } from "../types";
 import { useEstimate } from "../useEstimate";
-import { money, fullDate } from "../format";
+import { count, money, fullDate } from "../format";
 import LayoutPreview from "./LayoutPreview";
 
 const categoryName = (value: string) =>
@@ -37,6 +37,7 @@ export default function EstimatorWorkspace({
     valuationDates,
   } = useEstimate(schema);
   const fields = model?.category_feature_schema[draft.category] || [];
+  const reportBenchmark = model?.report_benchmark;
   const bedroomUsed = fields.includes("bedrooms_analysis");
   const sparseBedrooms =
     model?.feature_schema.includes("bedrooms_analysis") && !bedroomUsed;
@@ -507,6 +508,27 @@ export default function EstimatorWorkspace({
                   Leave optional details blank if you are unsure.
                 </p>
               </>
+            )}
+            {reportBenchmark && (
+              <details className="estimate-notes">
+                <summary>Model evaluation</summary>
+                <p className="quote-explanation">
+                  The {reportBenchmark.input_count}-input HGB report benchmark
+                  had a mean absolute error of{" "}
+                  {(reportBenchmark.mae_vnd / 1e6).toFixed(3)} million VND per
+                  month on {count(reportBenchmark.n)} held-out observations
+                  across {reportBenchmark.folds} folds. Each fold trained and
+                  scored within the same month.
+                </p>
+                {model?.evaluation_kind === "retrospective_chronological_development" && (
+                  <p className="quote-explanation">
+                    The saved model's evaluation across time had a mean
+                    absolute error of {(model.benchmark.mae_vnd / 1e6).toFixed(3)}{" "}
+                    million VND per month on {count(model.benchmark.n)} scored
+                    observations.
+                  </p>
+                )}
+              </details>
             )}
           </section>
           <section className="panel layout-panel">
