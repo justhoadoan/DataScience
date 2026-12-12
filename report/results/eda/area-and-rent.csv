@@ -1,0 +1,3 @@
+sample,category,area_known_n,area_missing_n,area_missing_share,rho,median_rent_million_if_known,median_rent_million_if_missing,missing_area_nhatot_n
+scored_9880,can_ho_chung_cu,4030,1843,0.31380896,0.83301677,11.0575,8.5,1843
+scored_9880,nha_tro,2507,1500,0.3743449,0.55447706,3.5,4.2,1500

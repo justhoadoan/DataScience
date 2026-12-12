@@ -1,0 +1,13 @@
+sample,category,field,n,known_n,missing_n,missing_share,known_median
+scored_9880,can_ho_chung_cu,area_analysis_m2,5873,4030,1843,0.31380896,70
+scored_9880,can_ho_chung_cu,bedrooms_analysis,5873,5012,861,0.1466031,2
+scored_9880,can_ho_chung_cu,bathroom_count,5873,2901,2972,0.50604461,2
+scored_9880,can_ho_chung_cu,furniture_analysis,5873,4119,1754,0.29865486,
+scored_9880,can_ho_chung_cu,ward_key,5873,5845,28,0.0047675805,
+scored_9880,can_ho_chung_cu,project_id,5873,1787,4086,0.6957262,
+scored_9880,nha_tro,area_analysis_m2,4007,2507,1500,0.3743449,25
+scored_9880,nha_tro,bedrooms_analysis,4007,692,3315,0.82730222,0
+scored_9880,nha_tro,bathroom_count,4007,41,3966,0.98976791,1
+scored_9880,nha_tro,furniture_analysis,4007,3157,850,0.21212877,
+scored_9880,nha_tro,ward_key,4007,3973,34,0.008485151,
+scored_9880,nha_tro,project_id,4007,4,4003,0.99900175,

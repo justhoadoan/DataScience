@@ -1,0 +1,5 @@
+sample,group,attribute,median_area,n,p25,median,p75,p95,p99,above_p99
+scored_9880,Nam Từ Liêm apartments (40–60 m²),1 bedroom(s),45,35,7.9,9,9.75,11,12.32,1
+scored_9880,Nam Từ Liêm apartments (40–60 m²),2 bedroom(s),55,45,7.5,9.5,11.5,14,14.28,1
+scored_9880,Hoàng Mai rooms (10–20 m²),Furnished,18,18,2.5,2.8,3.2,3.515,3.583,1
+scored_9880,Hoàng Mai rooms (10–20 m²),Unfurnished,17,15,1.45,2.1,2.35,3,3,0

@@ -1,0 +1,9 @@
+training_window,split_policy,model,training_rows,training_property_groups,test_property_groups,mae_vnd
+through_october,group_disjoint,hgb6,3452,3314,5318,1635695.605231379
+through_october,group_disjoint,hgb9,3452,3314,5318,1637307.744329000
+october_only,group_disjoint,hgb6,2763,2693,5318,1657072.949812019
+october_only,group_disjoint,hgb9,2763,2693,5318,1649477.710385936
+through_october,date_only,hgb6,4775,4514,5318,1538520.504243777
+through_october,date_only,hgb9,4775,4514,5318,1503958.201977435
+october_only,date_only,hgb6,4030,3874,5318,1540902.056933987
+october_only,date_only,hgb9,4030,3874,5318,1499195.524512715

@@ -2,6 +2,8 @@
 
 This directory contains the Python used to generate the report figures and summarize the grouped baselines. The benchmark scripts retain their original paths under `.work/` so the pointers in the report and the imports between the original scripts still resolve. `output/eda-sample-comparison/run.py` compares the eligible sample with the exact held-out sample.
 
+The [summary tables](results/) contain the aggregate figures reported in the PDF.
+
 ## Environment and inputs
 
 Run the commands from the repository root using Python with the dependencies in `requirements.lock`. The benchmarks check the archived model dependency versions and, where available, compare fold assignments and source checksums with the saved run.

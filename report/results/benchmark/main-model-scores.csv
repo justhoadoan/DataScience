@@ -1,0 +1,11 @@
+comparison,configuration,validation_n,folds,mae_vnd
+median_baselines,Citywide median,9880,35,4093208.546659919
+median_baselines,Property-type median,9880,35,2859612.619939271
+median_baselines,District and property-type median,9880,35,2607552.700910931
+median_baselines,Grouped median with six inputs,9880,35,1954079.006325911
+six_input_models,Grouped median with six inputs,9880,35,1954079.006325911
+six_input_models,OLS,9880,35,2082947.173954034
+six_input_models,Ridge,9880,35,1944998.141767739
+six_input_models,Polynomial Ridge with squared area and area-by-type interaction,9880,35,1847826.651839847
+six_input_models,Random Forest,9880,35,1682549.833488409
+six_input_models,HGB,9880,35,1627875.282982506
