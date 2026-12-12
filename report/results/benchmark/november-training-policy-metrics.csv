@@ -1,0 +1,7 @@
+training_policy,test_slice,n,mae_vnd,wape_pct
+all_observations,all,5318,1637307.744329000,20.787835658
+earliest_group_month,all,5318,1647853.308394512,20.921725853
+all_observations,can_ho_chung_cu,3029,2260849.006472215,20.667682753
+earliest_group_month,can_ho_chung_cu,3029,2281098.571189447,20.852795327
+all_observations,nha_tro,2289,812184.772274916,21.242743358
+earliest_group_month,nha_tro,2289,809889.175145995,21.182701871

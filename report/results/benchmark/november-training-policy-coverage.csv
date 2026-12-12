@@ -1,0 +1,7 @@
+training_policy,train_slice,n,property_groups,group_months
+all_observations,all,3452,3314,3352
+all_observations,can_ho_chung_cu,2050,1932,1962
+all_observations,nha_tro,1402,1382,1390
+earliest_group_month,all,3352,3314,3352
+earliest_group_month,can_ho_chung_cu,1962,1932,1962
+earliest_group_month,nha_tro,1390,1382,1390

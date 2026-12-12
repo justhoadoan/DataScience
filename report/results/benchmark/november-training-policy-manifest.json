@@ -1,0 +1,36 @@
+{
+  "source_model_configuration": "45b83f36021b9ce9",
+  "run_fingerprint": "45b83f36021b9ce9e013cfda8120a19d376d0b3a3029a58b6e9a826f8e2c644c",
+  "script_sha256": "554ae73a2341b4d12b3d89b50e29e860f788bf06d3b4166c78e75375ee1ac713",
+  "source_file": ".work/hanoi-rent-insight-45b83f36021b9ce9-recovery/training_model_inputs.csv.gz",
+  "source_sha256": "d14e0f68c09a8bedf536726a8519ab0ee9c01e31cf8f5b091ad31e7fba8c4a28",
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "cutoff_exclusive": "2026-11-01",
+  "archived_fold": 7,
+  "archived_fold_assignments_sha256": "500640831866979e4d35500e95eb442697424b635177fdd3b66909cefba85316",
+  "archived_fold_predictions_sha256": "3cddadc3b93e1ca880793745e42f6aaf22917dbcd9ff3d5896da1e928a221140",
+  "full_training_control_max_delta_vnd": 3.725290298461914e-09,
+  "validation_n": 5318,
+  "validation_start": "2026-11-02",
+  "validation_end": "2026-11-26",
+  "validation_identity": "Earliest dated observation per November group, ties broken by observation ID. All November groups excluded from both training sets.",
+  "feature_schema": [
+    "category",
+    "district_analysis",
+    "area_analysis_m2",
+    "bedrooms_analysis",
+    "furniture_analysis",
+    "valuation_date",
+    "ward_key",
+    "project_id",
+    "bathroom_count"
+  ],
+  "bootstrap_contrast": "earliest_group_month minus all_observations",
+  "bootstrap_method": "Paired percentile intervals, resampling November property groups with replacement within each property type. Fitted models are fixed."
+}

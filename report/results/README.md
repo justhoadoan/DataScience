@@ -15,6 +15,7 @@ The [EDA tables](eda/) describe the 9,880 held-out observations shown in Chapter
 | [Grouped mean and median](benchmark/mean-median-6-9.csv) and [bootstrap intervals](benchmark/mean-median-9-vs-6-bootstrap.csv) | Summary scores, matching counts and intervals in Appendix B.1. |
 | [Monthly HGB and median scores](benchmark/median9-hgb9-monthly.csv) | Nine-input scores on the same monthly test rows in Section 6.3. |
 | [November cutoff](benchmark/november-cutoff-by-group.csv) | Section 6.4 and Appendix B.5. Each score uses the earliest eligible observation from each of the same 5,318 November property groups. Observation ID breaks ties on date. Use `training_rows` for the training counts in Section 6.4 and `training_property_groups` for the counts in Appendix B.5. |
+| [November training-row comparison](benchmark/november-training-policy.md) | Compares all eligible pre-cutoff observations with one observation per group and month, scored on the same November groups. |
 
 Benchmark MAE columns ending in `_vnd` are in VND per month. Divide by one million to compare them with the PDF. The November cutoff table uses the same test groups for both training windows. The `group_disjoint` split excludes those groups from training. The `date_only` split permits earlier observations from them.
 
