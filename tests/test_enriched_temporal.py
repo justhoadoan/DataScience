@@ -58,7 +58,12 @@ class EnrichedPredictionTests(TestCase):
                     for w in ["ward_a", "ward_b"]
                 ],
                 "projects": [
-                    {"value": p, "label": p, "districts": ["Cầu Giấy"]}
+                    {
+                        "value": p,
+                        "label": p,
+                        "districts": ["Cầu Giấy"],
+                        "ward_keys": ["ward_a", "ward_b"],
+                    }
                     for p in ["project_a", "project_b"]
                 ],
             },

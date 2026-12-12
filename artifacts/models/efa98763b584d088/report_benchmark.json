@@ -1,0 +1,81 @@
+{
+  "model_version": "efa98763b584d088",
+  "model_sha256": "8dea20b28d68a319ff1d5d3d5b5301c888fafe0e0962c09b9162ee907b211fff",
+  "evaluation": {
+    "evaluation_kind": "retrospective_same_month_cross_validation",
+    "input_count": 9,
+    "n": 9880,
+    "folds": 35,
+    "months": 9,
+    "mae_vnd": 1585982.464981004,
+    "wape_pct": 19.657191784526557
+  },
+  "provenance": {
+    "evaluation_kind": "retrospective_same_month_cross_validation",
+    "model_version": "efa98763b584d088",
+    "evaluation_scope": "Retrospective within-month cross-validation of the nine-input HGB configuration with preprocessing fitted within each fold",
+    "validation_n": 9880,
+    "folds": 35,
+    "months": [
+      "2025-11",
+      "2025-12",
+      "2026-02",
+      "2026-03",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-10",
+      "2026-11"
+    ],
+    "baseline_source": {
+      "path": ".work/temporal-same-period-extended/01-original-baselines/predictions.csv.gz",
+      "sha256": "84f2e828b3817a5acb44eab08b7d4ea9822d28d3f454f79a3dfcdb882df14249",
+      "archived_variant": "enriched"
+    },
+    "validation_assignments": {
+      "path": ".work/temporal-same-period-extended/validation_assignments.csv",
+      "sha256": "c809d1894cc527318e9d77492ad615b1ca901e56840c7a31fe1dc40f4d6de85e"
+    },
+    "prepared_inputs": {
+      "path": ".work/hanoi-rent-insight-45b83f36021b9ce9-recovery/training_model_inputs.csv.gz",
+      "sha256": "d14e0f68c09a8bedf536726a8519ab0ee9c01e31cf8f5b091ad31e7fba8c4a28"
+    },
+    "identity_check": "Matched period, fold, observation ID and all available row identities and observed rents against frozen assignments. All IDs match this final fit's development cohort.",
+    "overall": {
+      "n": 9880,
+      "mae_vnd": 1585982.464981004,
+      "rmse_vnd": 3322152.532389007,
+      "r2": 0.6804395070224258,
+      "median_ae_vnd": 925245.3958498021,
+      "p90_ae_vnd": 3474695.9568604752,
+      "median_price_vnd": 6450000.0,
+      "nmae_pct": 24.588875426062078
+    },
+    "per_category": {
+      "can_ho_chung_cu": {
+        "n": 5873,
+        "mae_vnd": 2094416.155036238,
+        "rmse_vnd": 4148376.026439061,
+        "r2": 0.5260630929039605,
+        "median_ae_vnd": 1305617.9517042115,
+        "p90_ae_vnd": 4579210.568958041,
+        "median_price_vnd": 10000000.0,
+        "nmae_pct": 20.94416155036238
+      },
+      "nha_tro": {
+        "n": 4007,
+        "mae_vnd": 840778.8059606922,
+        "rmse_vnd": 1410677.5656056583,
+        "r2": 0.3064223819295364,
+        "median_ae_vnd": 615421.7119576936,
+        "p90_ae_vnd": 1735955.9548940691,
+        "median_price_vnd": 3800000.0,
+        "nmae_pct": 22.125758051597163
+      }
+    },
+    "published_market": {
+      "source_version": "45b83f36021b9ce9",
+      "sha256": "49f306c23b8fbf8c6f97bb0920844eee4ff3f9c32aaf5b8ae27f44ca1d8cf5a1"
+    }
+  }
+}

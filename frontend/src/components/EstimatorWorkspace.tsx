@@ -520,6 +520,11 @@ export default function EstimatorWorkspace({
                   across {reportBenchmark.folds} folds. Each fold trained and
                   scored within the same month.
                 </p>
+                {model?.evaluation_kind === "retrospective_same_month_cross_validation" && (
+                  <p className="quote-explanation">
+                    The app model was then fitted on all {count(model.development_n)} benchmark observations.
+                  </p>
+                )}
                 {model?.evaluation_kind === "retrospective_chronological_development" && (
                   <p className="quote-explanation">
                     The saved model's evaluation across time had a mean

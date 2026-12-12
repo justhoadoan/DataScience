@@ -112,7 +112,9 @@ class ApiTests(TestCase):
     def test_default_serves_enriched_model_and_location_options(self):
         model = self.client.get("/api/model").json()
         schema = self.client.get("/api/schema").json()
-        self.assertEqual(model["version"], "45b83f36021b9ce9")
+        self.assertEqual(model["version"], "efa98763b584d088")
+        self.assertEqual(model["development_n"], 9880)
+        self.assertFalse(model["preview_only"])
         for category in ["can_ho_chung_cu", "nha_tro"]:
             self.assertTrue(
                 {"valuation_date", "ward_key", "project_id", "bathroom_count"}
@@ -140,7 +142,7 @@ class ApiTests(TestCase):
             loose.json()["prediction_vnd_month"], exact.json()["prediction_vnd_month"]
         )
 
-    def test_reports_same_month_evaluation_separately(self):
+    def test_reports_same_month_cross_validation_for_group_month_model(self):
         response = self.client.get("/api/model")
         self.assertEqual(response.status_code, 200)
         model = response.json()
@@ -151,9 +153,9 @@ class ApiTests(TestCase):
             (9, 9880, 35, 9),
         )
         self.assertAlmostEqual(report["mae_vnd"], 1585982.464981004)
-        self.assertEqual(model["evaluation_kind"], "retrospective_chronological_development")
-        self.assertEqual(model["benchmark"]["n"], 9742)
-        self.assertAlmostEqual(model["benchmark"]["mae_vnd"], 2045349.2888211582)
+        self.assertEqual(model["evaluation_kind"], report["evaluation_kind"])
+        self.assertEqual(model["benchmark"]["n"], report["n"])
+        self.assertAlmostEqual(model["benchmark"]["mae_vnd"], report["mae_vnd"])
 
     def test_invalid_inputs_are_rejected(self):
         self.assertEqual(

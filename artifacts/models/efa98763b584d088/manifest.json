@@ -1,0 +1,112 @@
+{
+  "candidate_version": "efa98763b584d088",
+  "candidate_fingerprint": "efa98763b584d0882796e09343204919d43afe8119fb0053e1f64083ad35eb6f",
+  "source_artifact_version": "45b83f36021b9ce9",
+  "source_artifact_fingerprint": "45b83f36021b9ce9e013cfda8120a19d376d0b3a3029a58b6e9a826f8e2c644c",
+  "source_code_snapshot": ".work/hanoi-rent-insight-45b83f36021b9ce9-recovery/src/hanoi_rentals",
+  "source_code_modules_verified": 37,
+  "prepared_input": ".work/hanoi-rent-insight-45b83f36021b9ce9-recovery/training_model_inputs.csv.gz",
+  "prepared_input_sha256": "d14e0f68c09a8bedf536726a8519ab0ee9c01e31cf8f5b091ad31e7fba8c4a28",
+  "frozen_assignments": ".work/temporal-same-period-extended/validation_assignments.csv",
+  "frozen_assignments_sha256": "c809d1894cc527318e9d77492ad615b1ca901e56840c7a31fe1dc40f4d6de85e",
+  "generator_sha256": "562ebde0a8a9f299d8b2d644b33e67593ba6c5e220f76feb412c1961594f9c08",
+  "rows_csv_sha256": "ba80a802d9e01903b1375e5dcef97d9249a995aa8c59955d3194903ab2b07f8f",
+  "rows_csv_columns": [
+    "observation_id",
+    "property_id",
+    "split_group",
+    "valuation_date",
+    "price_month_vnd",
+    "category",
+    "district_analysis",
+    "area_analysis_m2",
+    "bedrooms_analysis",
+    "furniture_analysis",
+    "ward_key",
+    "project_id",
+    "bathroom_count"
+  ],
+  "rows_csv_order": "Original prepared input order filtered by the exact frozen validation observation IDs",
+  "training_ids_sha256": "73ca5121a9fe23757ffe1a1e9028f83c45b0236d0ce452fcd826dec34ebdb2bf",
+  "model_sha256": "8dea20b28d68a319ff1d5d3d5b5301c888fafe0e0962c09b9162ee907b211fff",
+  "training_n": 9880,
+  "property_groups": 8616,
+  "cohort_folds": 35,
+  "cohort_months": {
+    "2025-11": 138,
+    "2025-12": 92,
+    "2026-02": 39,
+    "2026-03": 72,
+    "2026-06": 58,
+    "2026-07": 113,
+    "2026-08": 176,
+    "2026-10": 3874,
+    "2026-11": 5318
+  },
+  "date_range": [
+    "2025-11-03",
+    "2026-11-26"
+  ],
+  "features": [
+    "category",
+    "district_analysis",
+    "area_analysis_m2",
+    "bedrooms_analysis",
+    "furniture_analysis",
+    "valuation_date",
+    "ward_key",
+    "project_id",
+    "bathroom_count"
+  ],
+  "estimator": {
+    "source_variant": "enriched",
+    "family": "monotone_single",
+    "target": "natural_log_monthly_asking_rent",
+    "loss": "squared_error",
+    "max_iter": 200,
+    "learning_rate": 0.07,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 20,
+    "early_stopping": false,
+    "random_state": 42,
+    "date_feature": "elapsed_days",
+    "monotone_increasing": [
+      "area_analysis_m2",
+      "bedrooms_analysis"
+    ]
+  },
+  "runtime_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "behavior": {
+    "contract_version": 2,
+    "checked_rows": 6048,
+    "bedroom_decreases": 0,
+    "area_decreases": 0,
+    "violations": 0,
+    "assumption": "Nondecreasing area/separate bedrooms with other inputs fixed; no ordering between categories."
+  },
+  "fit_metrics": {
+    "all": {
+      "n": 9880,
+      "mae_vnd_month": 1439039.4483799918,
+      "wape_pct": 17.835931384426505
+    },
+    "can_ho_chung_cu": {
+      "n": 5873,
+      "mae_vnd_month": 1879945.284192222,
+      "wape_pct": 17.240407104536015
+    },
+    "nha_tro": {
+      "n": 4007,
+      "mae_vnd_month": 792810.3558605943,
+      "wape_pct": 20.269295908128687
+    }
+  },
+  "fit_metrics_scope": "In-sample on the exact rows used to fit this single saved candidate",
+  "roundtrip_predictions_exact": true
+}

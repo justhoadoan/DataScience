@@ -47,7 +47,7 @@ npx vercel link --project hanoi-rent-insight
 npx vercel deploy --prod
 ```
 
-The upload includes model `45b83f36021b9ce9` and its serving files. Collection data and experiment outputs stay local. The app starts from the saved bundle without crawling or retraining. Check `/api/health` after deployment to confirm the loaded model version.
+The upload includes model `efa98763b584d088` and its serving files. Collection data and experiment outputs stay local. The app starts from the saved bundle. Check `/api/health` after deployment to confirm the loaded model version.
 
 Git-triggered deployments are disabled in `vercel.json`; publish updates manually with the CLI.
 
@@ -67,7 +67,7 @@ Both views support Light, Dark and System appearance. The estimator retains subm
 
 ## The selected model
 
-The default app serves enriched model `45b83f36021b9ce9`, a histogram gradient boosting estimator trained on apartments and rooms together. It predicts log rent and constrains predictions to be nondecreasing with area and bedrooms while other inputs stay fixed. Its nine input fields cover property type, district, area, bedrooms, furnishing, valuation date, ward/commune, project and bathrooms. Room requests use `Unknown` for project. This artifact represents time as elapsed days; the cyclic-month representation belongs to a separate experiment.
+This checkout serves model `efa98763b584d088`, a histogram gradient boosting estimator fitted on the 9,880 property-group and month representatives used in the report. It predicts log rent and constrains predictions to be nondecreasing with area and bedrooms while other inputs stay fixed. Its nine input fields cover property type, district, area, bedrooms, furnishing, valuation date, ward or commune, project and bathrooms. Room requests use `Unknown` for project. Time is represented as elapsed days.
 
 `artifacts/registry.json` keeps two selections:
 
@@ -80,7 +80,9 @@ The serving resolver prefers `serving_model`. Removing that field restores champ
 
 The enriched bundle lives under `artifacts/models/`, so local and Docker startup use the same files. The service checks the model checksum, dependency versions and layout policy before loading it. Restart the backend after changing the selected bundle or its saved market export.
 
-The existing bundle includes `project_wards.json` to supplement its older district-only project choices. The service checks that this file matches the model version and checksum, then adds the ward associations in memory. The saved model and archived training metadata stay unchanged. New property-option exports include `ward_keys` directly. These associations come from project and ward values recorded together in apartment training rows; they are not a complete address directory.
+The bundle stores project ward associations in `property_options`. These associations come from project and ward values recorded together in apartment training rows. The previous bundle uses the checksum-verified `project_wards.json` supplement.
+
+The published bundle includes aggregate district comparisons. A local `support.json` adds area- and bedroom-specific evidence when available. The observation-level support files and training IDs stay local.
 
 The estimator's **Model evaluation** details and `GET /api/model` show the course report's HGB result, **1.586 million VND/month MAE** on 9,880 observations across 35 within-month folds. Each fold fits its own model on the same nine input attributes. The bundled checkpoint's retrospective chronological evaluation records **2.045 million VND/month MAE** on 9,742 scored observations.
 
@@ -92,7 +94,7 @@ python -m hanoi_rentals.modeling.hgb9 .work/path-to/training_model_inputs.csv.gz
 
 Add `--predictions .work/hgb9-monthly-predictions.csv` to save the held-out predictions.
 
-The selection preserves the model's saved experimental results. It does not record an automatic promotion or prove an accuracy gain. November labels have already informed development, so the chronological scores are retrospective. Estimates describe advertised monthly rent; agreed rent, service charges and individual property conditions may differ.
+The bundled model was selected to match the report's training population. In the [November cutoff comparison](report/results/benchmark/november-training-policy.md), retaining all earlier observations gave lower MAE. The reported 1.586 million VND/month is the out-of-fold MAE across 35 same-month folds. The 1.439 million VND/month training MAE describes the final fit on all 9,880 observations. Estimates describe advertised monthly rent, which can differ from agreed rent and additional fees.
 
 ## API
 

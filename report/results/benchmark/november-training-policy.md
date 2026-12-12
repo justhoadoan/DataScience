@@ -12,6 +12,6 @@ Both fits used identical model settings and predicted the earliest November obse
 
 MAE is in VND per month. Selecting one row per group and month raised overall MAE by **10,546 VND per month** (95% interval **4,890 to 16,173**) and WAPE by **0.134 percentage points** (95% interval **0.062 to 0.205**). Apartment MAE rose by 20,250 VND per month. The interval for the room MAE difference includes zero. The intervals use 10,000 paired bootstrap samples of November property groups, drawn within each property type with both fits held fixed.
 
-The app continues to serve the model trained on all 13,354 eligible observations. The cutoff comparison covers one historical test month.
+The fit using all earlier observations had the lower error on this November holdout. The app bundle was later set to use the report's 9,880-observation training population for consistency with the course project. The cutoff comparison covers one historical test month.
 
 [Exact metrics](november-training-policy-metrics.csv) · [Training coverage](november-training-policy-coverage.csv) · [Bootstrap intervals](november-training-policy-bootstrap.csv) · [Run metadata](november-training-policy-manifest.json)

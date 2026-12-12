@@ -1,0 +1,3921 @@
+{
+  "version": "efa98763b584d088",
+  "run_fingerprint": "efa98763b584d0882796e09343204919d43afe8119fb0053e1f64083ad35eb6f",
+  "preview_only": false,
+  "model_sha256": "8dea20b28d68a319ff1d5d3d5b5301c888fafe0e0962c09b9162ee907b211fff",
+  "input": {
+    "versions": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0"
+    },
+    "code": {
+      "__init__.py": "d9c5d9a1808cf7c03e168b1b2c5bfbe9405bddef8584e9e239e1dfd3a08eceae",
+      "analysis/__init__.py": "2840f250c087ce0036bfa09e27105382cb32dd8d02e5fb4308ac55dccf089f48",
+      "analysis/audit.py": "dcf3fb0d348f55a9c16010593ef58fc27a6bfdaf15d16d5b2a7720d0cb229377",
+      "analysis/reporting.py": "84015b67ab53f40afd34fe969c72844a5c0bc4f11f4163c5a1bf41d9fa580941",
+      "cli.py": "6fabed1254482a0d041e66472860b17b8affe2ac062c57121edd6cc22183907c",
+      "features/__init__.py": "64a0a575a75ce88275dacd2da9c2ed92bde9e042ff9df1d8132291adfd2b5449",
+      "features/bedrooms.py": "219d2e1bf791f2a8deacaad16f7fbb6f0c7951c562e46d89cca267c7d69c6ae3",
+      "features/dates.py": "f5dee98ef90d3c156520cf01f3e4fdadf3ef800103b6480250f64939c7884645",
+      "features/enrichment.py": "a13680b3cf930a2649aec804a26cc722cd4e23734e0fe4f00811dee5d1e909c1",
+      "features/property_inputs.py": "d5f52e6f018a4aea829acc3be532aeb3919d26112d7fe3370c350c31c8b2a674",
+      "features/reference.py": "9671c628aee82f0eef21b952a7f10a7ae2ceb30f4753ea82d50a4a9207dd61a8",
+      "features/title_attributes.py": "070987ab15d257eb7bb4db188f0487459c25804c931afb4c248f77e31fd703ea",
+      "ingestion/__init__.py": "f3cf404716ac87628730d3349c3b2d3e8c54c0b81e7d2680bcacf185ba02e58f",
+      "ingestion/crawler.py": "a1d12f2497d15020010c5b466f8b42b1fc6e6eddd52e4389d5bfda7672ce0e01",
+      "ingestion/historical.py": "ae218f8b095e8224eaf7127171c280cc8692147c2e1dfc1bcbd91604e2739db8",
+      "ingestion/http.py": "5b501e6b129cfa544e78e69bff46f74d93063ca21d9887743d7a8b9706066f9f",
+      "ingestion/normalization.py": "84a23ce13908316e56d373698b4b750c269d2fcbf85a6ac28524e18208d58b7c",
+      "ingestion/observations.py": "1152d4120bf8e36376a5b687f44c87799b1a636cb7332ae96630ac22520b143f",
+      "ingestion/pagination.py": "c54acd324beada7991cfdd3960effe4eaf90e6e3339644850af291d7e517df61",
+      "ingestion/phongtro123.py": "6300a65293bfc31ee46699fddc7a9350223e824e64c13f75ab0aa79aaf559ebf",
+      "ingestion/sources.py": "c74704bd5b318d5b38a9c2ea7470555e5c2668633887ff0afea4de81032efd1e",
+      "ingestion/temporal_policy.py": "5225964313cc87e9e231ac6be148bfe9c691e5147847e7584531e29140ea007a",
+      "modeling/__init__.py": "eb900620440ed47a459e202df5ce3be53ca50a6e4443056bef2ddb0d2022f699",
+      "modeling/behavior.py": "f5cdd67a376580f4fee7917924495d42c071a75cacba462eba792d2997e4e614",
+      "modeling/diagnostics.py": "7912743a57bec5baf5aa332983f304adcde7046804474e8a4ea189f583bc9329",
+      "modeling/improvement.py": "92a6fa3804a18d5d2ddaeb335926130e06c099610ee766f8f88c04d4ea3aea61",
+      "modeling/reporting.py": "986fd7713e3052540a0c05be8a1bf6c50efe240a3275a6d1e4d80b9db36edab6",
+      "modeling/temporal.py": "2cf98d5fe9c530144e9849e605bd0435c1637d255bd39c51bd677957d84f7854",
+      "modeling/temporal_holdout.py": "f29bf4233c9fc046e65791d6eb0408a59ac377bb81afd04a93cf763743d2171b",
+      "modeling/training.py": "4bd938e1864fba64d43e783a6edce5f305f18ad9826d0081ec7b8e2c47fb9dca",
+      "operations/__init__.py": "18cf5993fabd5e8fc44d086d244b1e00c9ce37e54b568d384676dfbc93131a6c",
+      "operations/pipeline.py": "8e1119e64f2f6f4f814f506e4b32f04f996610e1804285fa5d656b1f7c329080",
+      "operations/registry.py": "679c6dc434fcb6e865f9b022907b32a8ee049803b32e6072e2392d3a7dd8a0e5",
+      "operations/state.py": "0f1f88cb3dd16c4064ae3c1d9c0e92acc95646f91ee6406566f1007492f03174",
+      "paths.py": "9f70b7a6dbb13096573bce058d93187adf164ed895bea7f8a21e1126ab1f3743",
+      "serving/__init__.py": "c6bd0756b38f420e824102d218bb60cfe1cf9ceda309d3c47fe9d523b4307cf5",
+      "serving/api.py": "bbab793731fe8cbf7673bb992537c16ed8f887961e51a5a5f8c5d5bad37a9c3a"
+    }
+  },
+  "prediction_contract_version": 2,
+  "layout_policy": {
+    "shared_area_m2": 8,
+    "area_per_separate_bedroom_m2": 10,
+    "category_max_bedrooms": {
+      "can_ho_chung_cu": 6,
+      "nha_tro": 2
+    },
+    "bedrooms_meaning": "Separate sleeping rooms; studio/open-plan sleeping area is 0. Unknown stays missing.",
+    "kind": "Product plausibility heuristic, not a legal standard or floor-plan verification"
+  },
+  "supported_districts": [
+    "Ba Đình",
+    "Bắc Từ Liêm",
+    "Chương Mỹ",
+    "Cầu Giấy",
+    "Gia Lâm",
+    "Hai Bà Trưng",
+    "Hoài Đức",
+    "Hoàn Kiếm",
+    "Hoàng Mai",
+    "Hà Đông",
+    "Long Biên",
+    "Mê Linh",
+    "Nam Từ Liêm",
+    "Quốc Oai",
+    "Sóc Sơn",
+    "Thanh Oai",
+    "Thanh Trì",
+    "Thanh Xuân",
+    "Thường Tín",
+    "Thạch Thất",
+    "Tây Hồ",
+    "Đan Phượng",
+    "Đông Anh",
+    "Đống Đa"
+  ],
+  "feature_schema": [
+    "category",
+    "district_analysis",
+    "area_analysis_m2",
+    "bedrooms_analysis",
+    "furniture_analysis",
+    "valuation_date",
+    "ward_key",
+    "project_id",
+    "bathroom_count"
+  ],
+  "category_feature_schema": {
+    "can_ho_chung_cu": [
+      "category",
+      "district_analysis",
+      "area_analysis_m2",
+      "bedrooms_analysis",
+      "furniture_analysis",
+      "valuation_date",
+      "ward_key",
+      "project_id",
+      "bathroom_count"
+    ],
+    "nha_tro": [
+      "category",
+      "district_analysis",
+      "area_analysis_m2",
+      "bedrooms_analysis",
+      "furniture_analysis",
+      "valuation_date",
+      "ward_key",
+      "project_id",
+      "bathroom_count"
+    ]
+  },
+  "selected_model": "temporal_enriched",
+  "evaluated_at": "2026-12-12T17:31:30.573542+07:00",
+  "date_range": [
+    "2025-11-03",
+    "2026-11-26"
+  ],
+  "date_epoch": "2025-11-01",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "date_origin_rules": [
+    "live_collection",
+    "verified_manifest_day",
+    "verified_archive_capture"
+  ],
+  "property_feature_contract": "Pooled log-target monotone histogram; numeric medians/indicators and categorical encoders fit on training only. Recovered area/bedrooms/furnishing plus source-scoped ward, project and categorical bathroom count; provenance is not a price predictor.",
+  "location_fallback": "District when ward/project are unknown. Unseen ward/project keys use the training encoder's infrequent bucket.",
+  "property_options": {
+    "wards": [
+      {
+        "value": "alonhadat_ward_v1:ba dinh:ba dinh",
+        "label": "Ba Đình",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:ba dinh:cao minh",
+        "label": "Cao Minh",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:cong vi",
+        "label": "Cống Vị",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "alonhadat_ward_v1:ba dinh:giang vo",
+        "label": "Giảng Võ",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:ba dinh:hong ha",
+        "label": "Hồng Hà",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:kim ma",
+        "label": "Kim Mã",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:ba dinh:kim dong",
+        "label": "Kim Đồng",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:lieu giai",
+        "label": "Liễu Giai",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:ngoc ha",
+        "label": "Ngọc Hà",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:ngoc khanh",
+        "label": "Ngọc Khánh",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:ba dinh:phong quang",
+        "label": "Phong Quang",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:phuc xa",
+        "label": "Phúc Xá",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:quan thanh",
+        "label": "Quán Thánh",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:thanh cong",
+        "label": "Thành Công",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:ba dinh:thuong minh",
+        "label": "Thượng Minh",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:ba dinh:thach an",
+        "label": "Thạch An",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:truc bach",
+        "label": "Trúc Bạch",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:vinh phuc",
+        "label": "Vĩnh Phúc",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:dien bien",
+        "label": "Điện Biên",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "nhatot_ward_v1:ba dinh:doi can",
+        "label": "Đội Cấn",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:ba dinh:duc xuan",
+        "label": "Đức Xuân",
+        "district": "Ba Đình"
+      },
+      {
+        "value": "phongtro123_ward_v1:bac tu liem:bach mai",
+        "label": "Bạch Mai",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:co nhue 1",
+        "label": "Cổ Nhuế 1",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:co nhue 2",
+        "label": "Cổ Nhuế 2",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:lien mac",
+        "label": "Liên Mạc",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:minh khai",
+        "label": "Minh Khai",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "alonhadat_ward_v1:bac tu liem:nghia do",
+        "label": "Nghĩa Đô",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:bac tu liem:phu dien",
+        "label": "Phú Diễn",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:bac tu liem:phu thuong",
+        "label": "Phú Thượng",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:phuc dien",
+        "label": "Phúc Diễn",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:thuy phuong",
+        "label": "Thụy Phương",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:bac tu liem:tay tuu",
+        "label": "Tây Tựu",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:bac tu liem:tu liem",
+        "label": "Từ Liêm",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:bac tu liem:xuan phuong",
+        "label": "Xuân Phương",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:xuan tao",
+        "label": "Xuân Tảo",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:xuan dinh",
+        "label": "Xuân Đỉnh",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:bac tu liem:dong ngac",
+        "label": "Đông Ngạc",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:bac tu liem:duc thang",
+        "label": "Đức Thắng",
+        "district": "Bắc Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:chuong my:phu nghia",
+        "label": "Phú Nghĩa",
+        "district": "Chương Mỹ"
+      },
+      {
+        "value": "nhatot_ward_v1:chuong my:thi tran chuc son",
+        "label": "Thị trấn Chúc Sơn",
+        "district": "Chương Mỹ"
+      },
+      {
+        "value": "alonhadat_ward_v1:cau giay:cau giay",
+        "label": "Cầu Giấy",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:cau giay:dich vong",
+        "label": "Dịch Vọng",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:cau giay:dich vong hau",
+        "label": "Dịch Vọng Hậu",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:hoa an",
+        "label": "Hòa An",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:kim binh",
+        "label": "Kim Bình",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:cau giay:mai dich",
+        "label": "Mai Dịch",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:cau giay:nghia tan",
+        "label": "Nghĩa Tân",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:cau giay:nghia do",
+        "label": "Nghĩa Đô",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:phu luu",
+        "label": "Phù Lưu",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:phu dien",
+        "label": "Phú Diễn",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:cau giay:quan hoa",
+        "label": "Quan Hoa",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:tri phu",
+        "label": "Tri Phú",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:trung gia",
+        "label": "Trung Giã",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:cau giay:trung hoa",
+        "label": "Trung Hoà",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:tay ho",
+        "label": "Tây Hồ",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:tu liem",
+        "label": "Từ Liêm",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "alonhadat_ward_v1:cau giay:yen hoa",
+        "label": "Yên Hòa",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:yen nguyen",
+        "label": "Yên Nguyên",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "phongtro123_ward_v1:cau giay:yen phu",
+        "label": "Yên Phú",
+        "district": "Cầu Giấy"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:bat trang",
+        "label": "Bát Tràng",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:co bi",
+        "label": "Cổ Bi",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:duong xa",
+        "label": "Dương Xá",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:kieu ky",
+        "label": "Kiêu Kỵ",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:phu dong",
+        "label": "Phù Đổng",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:thi tran trau quy",
+        "label": "Thị trấn Trâu Quỳ",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:da ton",
+        "label": "Đa Tốn",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:dong du",
+        "label": "Đông Dư",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:gia lam:dang xa",
+        "label": "Đặng Xá",
+        "district": "Gia Lâm"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:bach khoa",
+        "label": "Bách Khoa",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:bui thi xuan",
+        "label": "Bùi Thị Xuân",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:bach mai",
+        "label": "Bạch Mai",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:bach dang",
+        "label": "Bạch Đằng",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:cau den",
+        "label": "Cầu Dền",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "alonhadat_ward_v1:hai ba trung:hai ba trung",
+        "label": "Hai Bà Trưng",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "alonhadat_ward_v1:hai ba trung:hong ha",
+        "label": "Hồng Hà",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:le dai hanh",
+        "label": "Lê Đại Hành",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:minh khai",
+        "label": "Minh Khai",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:muong mo",
+        "label": "Mường Mô",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:nguyen du",
+        "label": "Nguyễn Du",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:nam so",
+        "label": "Nậm Sỏ",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:nam tam",
+        "label": "Nậm Tăm",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:phong tho",
+        "label": "Phong Thổ",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:phu dong",
+        "label": "Phù Đổng",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:pham dinh ho",
+        "label": "Phạm Đình Hổ",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:pho hue",
+        "label": "Phố Huế",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:quynh loi",
+        "label": "Quỳnh Lôi",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:quynh mai",
+        "label": "Quỳnh Mai",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:si lo lau",
+        "label": "Sì Lở Lầu",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:than uyen",
+        "label": "Than Uyên",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:thanh luong",
+        "label": "Thanh Lương",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:thanh nhan",
+        "label": "Thanh Nhàn",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:truong dinh",
+        "label": "Trương Định",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:ta tong",
+        "label": "Tà Tổng",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "phongtro123_ward_v1:hai ba trung:tua sin chai",
+        "label": "Tủa Sín Chải",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:vinh tuy",
+        "label": "Vĩnh Tuy",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:dong mac",
+        "label": "Đống Mác",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:dong nhan",
+        "label": "Đồng Nhân",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hai ba trung:dong tam",
+        "label": "Đồng Tâm",
+        "district": "Hai Bà Trưng"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:an khanh",
+        "label": "An Khánh",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:an thuong",
+        "label": "An Thượng",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:di trach",
+        "label": "Di Trạch",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoai duc:hoai duc",
+        "label": "Hoài Đức",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:kim chung",
+        "label": "Kim Chung",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:la phu",
+        "label": "La Phù",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoai duc:son dong",
+        "label": "Sơn Đồng",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoai duc:thuan an",
+        "label": "Thuận An",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:thi tran tram troi",
+        "label": "Thị trấn Trạm Trôi",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:van canh",
+        "label": "Vân Canh",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoai duc:xuan phuong",
+        "label": "Xuân Phương",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoai duc:xa an thuong",
+        "label": "xã An Thượng",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:dong la",
+        "label": "Đông La",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:duc giang",
+        "label": "Đức Giang",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoai duc:duc thuong",
+        "label": "Đức Thượng",
+        "district": "Hoài Đức"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:chuong duong",
+        "label": "Chương Dương",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "alonhadat_ward_v1:hoan kiem:cua nam",
+        "label": "Cửa Nam",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:cua dong",
+        "label": "Cửa Đông",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "alonhadat_ward_v1:hoan kiem:hoan kiem",
+        "label": "Hoàn Kiếm",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:hang bai",
+        "label": "Hàng Bài",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:hang bo",
+        "label": "Hàng Bồ",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:hang gai",
+        "label": "Hàng Gai",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "alonhadat_ward_v1:hoan kiem:hong ha",
+        "label": "Hồng Hà",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:ly thai to",
+        "label": "Lý Thái Tổ",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:phan chu trinh",
+        "label": "Phan Chu Trinh",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:phuc tan",
+        "label": "Phúc Tân",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:trang tien",
+        "label": "Tràng Tiền",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:tran hung dao",
+        "label": "Trần Hưng Đạo",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "nhatot_ward_v1:hoan kiem:dong xuan",
+        "label": "Đồng Xuân",
+        "district": "Hoàn Kiếm"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoang mai:bat trang",
+        "label": "Bát Tràng",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:giap bat",
+        "label": "Giáp Bát",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:hoang liet",
+        "label": "Hoàng Liệt",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "alonhadat_ward_v1:hoang mai:hoang mai",
+        "label": "Hoàng Mai",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:hoang van thu",
+        "label": "Hoàng Văn Thụ",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoang mai:khuong dinh",
+        "label": "Khương Đình",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoang mai:kim bon",
+        "label": "Kim Bon",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoang mai:long sap",
+        "label": "Lóng Sập",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:linh nam",
+        "label": "Lĩnh Nam",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:mai dong",
+        "label": "Mai Động",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoang mai:thanh liet",
+        "label": "Thanh Liệt",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:thanh tri",
+        "label": "Thanh Trì",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoang mai:thuong cat",
+        "label": "Thượng Cát",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:thinh liet",
+        "label": "Thịnh Liệt",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:tran phu",
+        "label": "Trần Phú",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:tan mai",
+        "label": "Tân Mai",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:tuong mai",
+        "label": "Tương Mai",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "phongtro123_ward_v1:hoang mai:tuong ha",
+        "label": "Tường Hạ",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "alonhadat_ward_v1:hoang mai:vinh tuy",
+        "label": "Vĩnh Tuy",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:vinh hung",
+        "label": "Vĩnh Hưng",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:yen so",
+        "label": "Yên Sở",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:dai kim",
+        "label": "Đại Kim",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:hoang mai:dinh cong",
+        "label": "Định Công",
+        "district": "Hoàng Mai"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:bien giang",
+        "label": "Biên Giang",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:bum to",
+        "label": "Bum Tở",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:binh lu",
+        "label": "Bình Lư",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:duong noi",
+        "label": "Dương Nội",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:ha cau",
+        "label": "Hà Cầu",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "alonhadat_ward_v1:ha dong:ha dong",
+        "label": "Hà Đông",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:kien hung",
+        "label": "Kiến Hưng",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:la khe",
+        "label": "La Khê",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:mu ca",
+        "label": "Mù Cả",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:muong te",
+        "label": "Mường Tè",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:mo lao",
+        "label": "Mộ Lao",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:nguyen trai",
+        "label": "Nguyễn Trãi",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:phu la",
+        "label": "Phú La",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:phu lam",
+        "label": "Phú Lãm",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:phu luong",
+        "label": "Phú Lương",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:phuc la",
+        "label": "Phúc La",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:quang trung",
+        "label": "Quang Trung",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:sin suoi ho",
+        "label": "Sin Suối Hồ",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:thanh liet",
+        "label": "Thanh Liệt",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:thanh xuan",
+        "label": "Thanh Xuân",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:thu lum",
+        "label": "Thu Lũm",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:ta leng",
+        "label": "Tả Lèng",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:van quan",
+        "label": "Văn Quán",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:van phuc",
+        "label": "Vạn Phúc",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:yen nghia",
+        "label": "Yên Nghĩa",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:ha dong:yet kieu",
+        "label": "Yết Kiêu",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "phongtro123_ward_v1:ha dong:doan ket",
+        "label": "Đoàn Kết",
+        "district": "Hà Đông"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:bo de",
+        "label": "Bồ Đề",
+        "district": "Long Biên"
+      },
+      {
+        "value": "phongtro123_ward_v1:long bien:chieng sung",
+        "label": "Chiềng Sung",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:gia thuy",
+        "label": "Gia Thụy",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:giang bien",
+        "label": "Giang Biên",
+        "district": "Long Biên"
+      },
+      {
+        "value": "phongtro123_ward_v1:long bien:hong ha",
+        "label": "Hồng Hà",
+        "district": "Long Biên"
+      },
+      {
+        "value": "alonhadat_ward_v1:long bien:long bien",
+        "label": "Long Biên",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:ngoc lam",
+        "label": "Ngọc Lâm",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:ngoc thuy",
+        "label": "Ngọc Thụy",
+        "district": "Long Biên"
+      },
+      {
+        "value": "phongtro123_ward_v1:long bien:phieng khoai",
+        "label": "Phiêng Khoài",
+        "district": "Long Biên"
+      },
+      {
+        "value": "alonhadat_ward_v1:long bien:phuc loi",
+        "label": "Phúc Lợi",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:phuc dong",
+        "label": "Phúc Đồng",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:sai dong",
+        "label": "Sài Đồng",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:thuong thanh",
+        "label": "Thượng Thanh",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:thach ban",
+        "label": "Thạch Bàn",
+        "district": "Long Biên"
+      },
+      {
+        "value": "phongtro123_ward_v1:long bien:tay tuu",
+        "label": "Tây Tựu",
+        "district": "Long Biên"
+      },
+      {
+        "value": "alonhadat_ward_v1:long bien:viet hung",
+        "label": "Việt Hưng",
+        "district": "Long Biên"
+      },
+      {
+        "value": "nhatot_ward_v1:long bien:duc giang",
+        "label": "Đức Giang",
+        "district": "Long Biên"
+      },
+      {
+        "value": "phongtro123_ward_v1:me linh:me linh",
+        "label": "Mê Linh",
+        "district": "Mê Linh"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:cau dien",
+        "label": "Cầu Diễn",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:nam tu liem:lac phuong",
+        "label": "Lạc Phượng",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:me tri",
+        "label": "Mễ Trì",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:my dinh 1",
+        "label": "Mỹ Đình 1",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:my dinh 2",
+        "label": "Mỹ Đình 2",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "phongtro123_ward_v1:nam tu liem:phu dien",
+        "label": "Phú Diễn",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:phu do",
+        "label": "Phú Đô",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:phuong canh",
+        "label": "Phương Canh",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:trung van",
+        "label": "Trung Văn",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:tay mo",
+        "label": "Tây Mỗ",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "alonhadat_ward_v1:nam tu liem:tu liem",
+        "label": "Từ Liêm",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:xuan phuong",
+        "label": "Xuân Phương",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:nam tu liem:dai mo",
+        "label": "Đại Mỗ",
+        "district": "Nam Từ Liêm"
+      },
+      {
+        "value": "nhatot_ward_v1:quoc oai:thi tran quoc oai",
+        "label": "Thị trấn Quốc Oai",
+        "district": "Quốc Oai"
+      },
+      {
+        "value": "nhatot_ward_v1:soc son:mai dinh",
+        "label": "Mai Đình",
+        "district": "Sóc Sơn"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh oai:thi tran kim bai",
+        "label": "Thị trấn Kim Bài",
+        "district": "Thanh Oai"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh tri:hoang liet",
+        "label": "Hoàng Liệt",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:huu hoa",
+        "label": "Hữu Hoà",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:ngu hiep",
+        "label": "Ngũ Hiệp",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:ngoc hoi",
+        "label": "Ngọc Hồi",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:tam hiep",
+        "label": "Tam Hiệp",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh tri:thanh liet",
+        "label": "Thanh Liệt",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh tri:thanh oai",
+        "label": "Thanh Oai",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "alonhadat_ward_v1:thanh tri:thanh tri",
+        "label": "Thanh Trì",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:thi tran van dien",
+        "label": "Thị trấn Văn Điển",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:tan trieu",
+        "label": "Tân Triều",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:ta thanh oai",
+        "label": "Tả Thanh Oai",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:tu hiep",
+        "label": "Tứ Hiệp",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:vinh quynh",
+        "label": "Vĩnh Quỳnh",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh tri:dong my",
+        "label": "Đông Mỹ",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh tri:dai thanh",
+        "label": "Đại Thanh",
+        "district": "Thanh Trì"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:bai chay",
+        "label": "Bãi Cháy",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:ha lam",
+        "label": "Hà Lầm",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:ha long",
+        "label": "Hạ Long",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:ha dinh",
+        "label": "Hạ Đình",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:hai ninh",
+        "label": "Hải Ninh",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:hai son",
+        "label": "Hải Sơn",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:khuong mai",
+        "label": "Khương Mai",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:khuong trung",
+        "label": "Khương Trung",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:khuong dinh",
+        "label": "Khương Đình",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:kim giang",
+        "label": "Kim Giang",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:mong cai 1",
+        "label": "Móng Cái 1",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:nhan chinh",
+        "label": "Nhân Chính",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:phuong liet",
+        "label": "Phương Liệt",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:thanh liet",
+        "label": "Thanh Liệt",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "alonhadat_ward_v1:thanh xuan:thanh xuan",
+        "label": "Thanh Xuân",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:thanh xuan bac",
+        "label": "Thanh Xuân Bắc",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:thanh xuan nam",
+        "label": "Thanh Xuân Nam",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:thanh xuan trung",
+        "label": "Thanh Xuân Trung",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "nhatot_ward_v1:thanh xuan:thuong dinh",
+        "label": "Thượng Đình",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:tuan chau",
+        "label": "Tuần Châu",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thanh xuan:viet hung",
+        "label": "Việt Hưng",
+        "district": "Thanh Xuân"
+      },
+      {
+        "value": "phongtro123_ward_v1:thuong tin:thuong phuc",
+        "label": "Thượng Phúc",
+        "district": "Thường Tín"
+      },
+      {
+        "value": "phongtro123_ward_v1:thach that:hoa lac",
+        "label": "Hòa Lạc",
+        "district": "Thạch Thất"
+      },
+      {
+        "value": "nhatot_ward_v1:thach that:ha bang",
+        "label": "Hạ Bằng",
+        "district": "Thạch Thất"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:buoi",
+        "label": "Bưởi",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:hong ha",
+        "label": "Hồng Hà",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:kha son",
+        "label": "Kha Sơn",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:luong van tri",
+        "label": "Lương Văn Tri",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:nhat tan",
+        "label": "Nhật Tân",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:phu thuong",
+        "label": "Phú Thượng",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:quang an",
+        "label": "Quảng An",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:quoc khanh",
+        "label": "Quốc Khánh",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:tam thanh",
+        "label": "Tam Thanh",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:thuy khue",
+        "label": "Thụy Khuê",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:tay ho",
+        "label": "Tây Hồ",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:tu lien",
+        "label": "Tứ Liên",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:xuan la",
+        "label": "Xuân La",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:xuan dinh",
+        "label": "Xuân Đỉnh",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:tay ho:yen phu",
+        "label": "Yên Phụ",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:diem thuy",
+        "label": "Điềm Thụy",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:doan ket",
+        "label": "Đoàn Kết",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "phongtro123_ward_v1:tay ho:dong kinh",
+        "label": "Đông Kinh",
+        "district": "Tây Hồ"
+      },
+      {
+        "value": "nhatot_ward_v1:dan phuong:thuong mo",
+        "label": "Thượng Mỗ",
+        "district": "Đan Phượng"
+      },
+      {
+        "value": "nhatot_ward_v1:dan phuong:tan lap",
+        "label": "Tân Lập",
+        "district": "Đan Phượng"
+      },
+      {
+        "value": "alonhadat_ward_v1:dan phuong:o dien",
+        "label": "Ô Diên",
+        "district": "Đan Phượng"
+      },
+      {
+        "value": "nhatot_ward_v1:dong anh:hai boi",
+        "label": "Hải Bối",
+        "district": "Đông Anh"
+      },
+      {
+        "value": "nhatot_ward_v1:dong anh:thi tran dong anh",
+        "label": "Thị trấn Đông Anh",
+        "district": "Đông Anh"
+      },
+      {
+        "value": "nhatot_ward_v1:dong anh:uy no",
+        "label": "Uy Nỗ",
+        "district": "Đông Anh"
+      },
+      {
+        "value": "nhatot_ward_v1:dong anh:vinh ngoc",
+        "label": "Vĩnh Ngọc",
+        "district": "Đông Anh"
+      },
+      {
+        "value": "phongtro123_ward_v1:dong anh:dong anh",
+        "label": "Đông Anh",
+        "district": "Đông Anh"
+      },
+      {
+        "value": "nhatot_ward_v1:dong anh:dong hoi",
+        "label": "Đông Hội",
+        "district": "Đông Anh"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:cat linh",
+        "label": "Cát Linh",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:hang bot",
+        "label": "Hàng Bột",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:kham thien",
+        "label": "Khâm Thiên",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:khuong thuong",
+        "label": "Khương Thượng",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:kim lien",
+        "label": "Kim Liên",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "alonhadat_ward_v1:dong da:lang",
+        "label": "Láng",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:lang ha",
+        "label": "Láng Hạ",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:lang thuong",
+        "label": "Láng Thượng",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "phongtro123_ward_v1:dong da:muong pon",
+        "label": "Mường Pồn",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "phongtro123_ward_v1:dong da:na sang",
+        "label": "Na Sang",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:nam dong",
+        "label": "Nam Đồng",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:nga tu so",
+        "label": "Ngã Tư Sở",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "phongtro123_ward_v1:dong da:na bung",
+        "label": "Nà Bủng",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "phongtro123_ward_v1:dong da:nam nen",
+        "label": "Nậm Nèn",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "phongtro123_ward_v1:dong da:nam ke",
+        "label": "Nậm Kè",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:phuong lien",
+        "label": "Phương Liên",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:phuong mai",
+        "label": "Phương Mai",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:quang trung",
+        "label": "Quang Trung",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:quoc tu giam",
+        "label": "Quốc Tử Giám",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:thinh quang",
+        "label": "Thịnh Quang",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:tho quan",
+        "label": "Thổ Quan",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:trung liet",
+        "label": "Trung Liệt",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:trung phung",
+        "label": "Trung Phụng",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:trung tu",
+        "label": "Trung Tự",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:van chuong",
+        "label": "Văn Chương",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:van mieu",
+        "label": "Văn Miếu",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "phongtro123_ward_v1:dong da:van mieu - quoc tu giam",
+        "label": "Văn Miếu - Quốc Tử Giám",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "nhatot_ward_v1:dong da:o cho dua",
+        "label": "Ô Chợ Dừa",
+        "district": "Đống Đa"
+      },
+      {
+        "value": "alonhadat_ward_v1:dong da:dong da",
+        "label": "Đống Đa",
+        "district": "Đống Đa"
+      }
+    ],
+    "projects": [
+      {
+        "value": "nhatot:name:a10-a14 nam trung yen",
+        "label": "A10-A14 Nam Trung Yên",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:an lac - nam la khe",
+        "label": "An Lạc - Nam La Khê",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:quang trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:an lac - phung khoang",
+        "label": "An Lạc - Phùng Khoang",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:trung van"
+        ]
+      },
+      {
+        "value": "nhatot:name:anland lake view (anland 3)",
+        "label": "Anland Lake View (Anland 3)",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:duong noi"
+        ]
+      },
+      {
+        "value": "nhatot:name:athena complex",
+        "label": "Athena Complex",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:phuong canh"
+        ]
+      },
+      {
+        "value": "nhatot:name:b6 giang vo_the golden armor",
+        "label": "B6 Giảng Võ_The Golden Armor",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:ba dinh:giang vo"
+        ]
+      },
+      {
+        "value": "nhatot:name:brg diamond residence",
+        "label": "BRG Diamond Residence",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:nhan chinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:berriver long bien",
+        "label": "Berriver Long Biên",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:bo de"
+        ]
+      },
+      {
+        "value": "nhatot:name:bluegem tower",
+        "label": "BlueGem Tower",
+        "districts": [
+          "Thanh Trì"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh tri:tu hiep"
+        ]
+      },
+      {
+        "value": "nhatot:name:booyoung",
+        "label": "Booyoung",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:mo lao"
+        ]
+      },
+      {
+        "value": "nhatot:name:binh vuong tower",
+        "label": "Bình Vượng Tower",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:quang trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:c37 bo cong an - bac ha tower",
+        "label": "C37 Bộ Công An - Bắc Hà Tower",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:trung van"
+        ]
+      },
+      {
+        "value": "nhatot:name:ct4 vimeco ii",
+        "label": "CT4 Vimeco II",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:trung hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:capital elite",
+        "label": "Capital Elite",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:chelsea residences",
+        "label": "Chelsea Residences",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu 113 trung kinh",
+        "label": "Chung cư 113 Trung Kính",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu 137 nguyen ngoc vu",
+        "label": "Chung cư 137 Nguyễn Ngọc Vũ",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:trung hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu 15–17 ngoc khanh",
+        "label": "Chung cư 15–17 Ngọc Khánh",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:ba dinh:giang vo"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu 183 hoang van thai",
+        "label": "Chung cư 183 Hoàng Văn Thái",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:khuong trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu 187 tay son",
+        "label": "Chung cư 187 Tây Sơn",
+        "districts": [
+          "Đống Đa"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong da:quang trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu 671 hoang hoa tham",
+        "label": "Chung cư 671 Hoàng Hoa Thám",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ba dinh:lieu giai"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu 96 dinh cong",
+        "label": "Chung cư 96 Định Công",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:phuong liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu b4 - b14 kim lien",
+        "label": "Chung cư B4 - B14 Kim Liên",
+        "districts": [
+          "Đống Đa"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong da:kim lien"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu c1 c2 xuan dinh",
+        "label": "Chung cư C1 C2 Xuân Đỉnh",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:xuan dinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu c1 thanh cong",
+        "label": "Chung cư C1 Thành Công",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ba dinh:thanh cong"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu c14 bo cong an",
+        "label": "Chung cư C14 BỘ CÔNG AN",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:trung van"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu c14 bo quoc phong (phong khong khong quan)",
+        "label": "Chung cư C14 Bộ Quốc Phòng (Phòng không không quân)",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dinh cong"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu c6 my dinh",
+        "label": "Chung cư C6 Mỹ Đình",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:xuan phuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu ct12 kim van - kim lu (toa a)",
+        "label": "Chung cư CT12 Kim Văn - Kim Lũ (Tòa A)",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dai kim"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu ct36 xuan la",
+        "label": "Chung cư CT36 Xuân La",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:xuan la"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu ct5-ct6 le duc tho",
+        "label": "Chung cư CT5-CT6 Lê Đức Thọ",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu ct9 dang xa",
+        "label": "Chung cư CT9 Đặng Xá",
+        "districts": [
+          "Gia Lâm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:gia lam:dang xa"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu d2 giang vo",
+        "label": "Chung cư D2 Giảng Võ",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:ba dinh:giang vo"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu dolphin plaza",
+        "label": "Chung cư Dolphin Plaza",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu e3b vu pham ham (yen hoa)",
+        "label": "Chung cư E3B Vũ Phạm Hàm (Yên Hòa)",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu han jardin",
+        "label": "Chung cư Han Jardin",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:xuan tao"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu hancom",
+        "label": "Chung cư Hancom",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:xuan la"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu hoc vien ktqs 60 hoang quoc viet",
+        "label": "Chung cư Học viện KTQS 60 Hoàng Quốc Việt",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:nghia do"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu khu 7,2 hecta vinh phuc ba dinh ha noi",
+        "label": "Chung cư Khu 7,2 hecta Vĩnh Phúc Ba Đình Hà Nội",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ba dinh:vinh phuc"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu n07 thanh binh",
+        "label": "Chung cư N07 Thanh Bình",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu n09b1 dich vong",
+        "label": "Chung cư N09B1 Dịch Vọng",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu nam xa la",
+        "label": "Chung cư Nam Xa La",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:phuc la"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu packexim",
+        "label": "Chung cư Packexim",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu riverside tower (79 thanh dam)",
+        "label": "Chung cư Riverside Tower (79 Thanh Đàm)",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:thanh tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu sails tower (chung cu song nhue)",
+        "label": "Chung cư Sails Tower (Chung cư Sông Nhuệ)",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:kien hung"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu t&t riverview",
+        "label": "Chung cư T&T Riverview",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:vinh hung"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu the wisteria",
+        "label": "Chung cư The Wisteria",
+        "districts": [
+          "Hoài Đức"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoai duc:di trach"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu vien 103",
+        "label": "Chung cư Viện 103",
+        "districts": [
+          "Thanh Trì"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh tri:tan trieu"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu x2 dai kim",
+        "label": "Chung cư X2 Đại Kim",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dai kim"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu dong do",
+        "label": "Chung cư Đông Đô",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:nghia do"
+        ]
+      },
+      {
+        "value": "nhatot:name:chung cu dai thanh",
+        "label": "Chung cư Đại Thanh",
+        "districts": [
+          "Thanh Trì"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh tri:ta thanh oai"
+        ]
+      },
+      {
+        "value": "ciputra",
+        "label": "Ciputra",
+        "districts": [
+          "Ba Đình",
+          "Bắc Từ Liêm",
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ba dinh:ngoc khanh",
+          "nhatot_ward_v1:bac tu liem:co nhue 1",
+          "nhatot_ward_v1:tay ho:buoi",
+          "nhatot_ward_v1:tay ho:phu thuong",
+          "phongtro123_ward_v1:bac tu liem:dong ngac",
+          "phongtro123_ward_v1:tay ho:tay ho"
+        ]
+      },
+      {
+        "value": "nhatot:name:d'capitale",
+        "label": "D'Capitale",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:trung hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:d'eldorado",
+        "label": "D'Eldorado",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:xuan la"
+        ]
+      },
+      {
+        "value": "nhatot:name:diamond flower tower",
+        "label": "Diamond Flower Tower",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:nhan chinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:discovery complex",
+        "label": "Discovery Complex",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong"
+        ]
+      },
+      {
+        "value": "nhatot:name:dreamland bonanza 23 duy tan",
+        "label": "DreamLand Bonanza 23 Duy Tân",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong hau"
+        ]
+      },
+      {
+        "value": "nhatot:name:eco city viet hung",
+        "label": "Eco City Việt Hưng",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:giang bien"
+        ]
+      },
+      {
+        "value": "nhatot:name:eco dream",
+        "label": "Eco Dream",
+        "districts": [
+          "Thanh Trì"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh tri:tan trieu"
+        ]
+      },
+      {
+        "value": "nhatot:name:ecohome 1",
+        "label": "Ecohome 1",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "phongtro123_ward_v1:bac tu liem:dong ngac"
+        ]
+      },
+      {
+        "value": "nhatot:name:ecolife capitol",
+        "label": "Ecolife Capitol",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:trung van"
+        ]
+      },
+      {
+        "value": "nhatot:name:endless skyline west lake",
+        "label": "Endless Skyline West Lake",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:eurowindow multi complex",
+        "label": "Eurowindow Multi Complex",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:trung hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:eurowindow riverpark",
+        "label": "Eurowindow Riverpark",
+        "districts": [
+          "Đông Anh"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong anh:dong hoi"
+        ]
+      },
+      {
+        "value": "nhatot:name:flc complex 36 pham hung",
+        "label": "FLC Complex 36 Phạm Hùng",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:flc garden city dai mo",
+        "label": "FLC Garden City Đại Mỗ",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:dai mo"
+        ]
+      },
+      {
+        "value": "nhatot:name:flc green home 18 pham hung",
+        "label": "FLC Green Home 18 Phạm Hùng",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:five star kim giang",
+        "label": "Five Star Kim Giang",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:kim giang"
+        ]
+      },
+      {
+        "value": "nhatot:name:gamuda city (gamuda gardens)",
+        "label": "Gamuda City (Gamuda Gardens)",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:yen so"
+        ]
+      },
+      {
+        "value": "nhatot:name:gelexia riverside",
+        "label": "Gelexia Riverside",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:yen so"
+        ]
+      },
+      {
+        "value": "nhatot:name:gemek premium",
+        "label": "Gemek Premium",
+        "districts": [
+          "Hoài Đức"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoai duc:an khanh"
+        ]
+      },
+      {
+        "value": "nhatot:name:golden field my dinh",
+        "label": "Golden Field Mỹ Đình",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:golden land",
+        "label": "Golden Land",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:thanh xuan trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:golden palace",
+        "label": "Golden Palace",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:golden park tower",
+        "label": "Golden Park Tower",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:green park tran thu do",
+        "label": "Green Park Trần Thủ Độ",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dai kim"
+        ]
+      },
+      {
+        "value": "nhatot:name:green stars",
+        "label": "Green Stars",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:co nhue 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:hd mon city",
+        "label": "HD Mon City",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:hh1 linh dam",
+        "label": "HH1 Linh Đàm",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:hh2 - bac ha",
+        "label": "HH2 - Bắc Hà",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:trung van"
+        ]
+      },
+      {
+        "value": "nhatot:name:hh2 linh dam",
+        "label": "HH2 Linh Đàm",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:hh3 linh dam",
+        "label": "HH3 Linh Đàm",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:hpc landmark 105",
+        "label": "HPC Landmark 105",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:la khe"
+        ]
+      },
+      {
+        "value": "nhatot:name:hamilton complex (tan hong ha tower)",
+        "label": "Hamilton Complex (Tân Hồng Hà Tower)",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:khuong trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:hateco hoang mai",
+        "label": "Hateco Hoàng Mai",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:yen so"
+        ]
+      },
+      {
+        "value": "nhatot:name:helios tower 75 tam trinh",
+        "label": "Helios Tower 75 Tam Trinh",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:mai dong"
+        ]
+      },
+      {
+        "value": "nhatot:name:hoang ngan plaza",
+        "label": "Hoàng Ngân Plaza",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:trung hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:hoang thanh tower",
+        "label": "Hoàng Thành Tower",
+        "districts": [
+          "Hai Bà Trưng"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hai ba trung:le dai hanh"
+        ]
+      },
+      {
+        "value": "nhatot:name:hyundai hillstate",
+        "label": "Hyundai Hillstate",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:ha cau"
+        ]
+      },
+      {
+        "value": "nhatot:name:ha noi garden city",
+        "label": "Hà Nội Garden City",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:thach ban"
+        ]
+      },
+      {
+        "value": "nhatot:name:hoa binh green city minh khai",
+        "label": "Hòa Bình Green City Minh Khai",
+        "districts": [
+          "Hai Bà Trưng"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hai ba trung:vinh tuy"
+        ]
+      },
+      {
+        "value": "nhatot:name:hong ha eco city",
+        "label": "Hồng Hà Eco City",
+        "districts": [
+          "Thanh Trì"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh tri:tu hiep"
+        ]
+      },
+      {
+        "value": "nhatot:name:hong ha tower",
+        "label": "Hồng Hà Tower",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:thinh liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:icid complex le trong tan",
+        "label": "Icid Complex Lê Trọng Tấn",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:duong noi"
+        ]
+      },
+      {
+        "value": "nhatot:name:imperia garden",
+        "label": "Imperia Garden",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:thanh xuan trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:imperia sola park",
+        "label": "Imperia Sola Park",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:tay mo"
+        ]
+      },
+      {
+        "value": "nhatot:name:imperial plaza (360 giai phong)",
+        "label": "Imperial Plaza (360 Giải Phóng)",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:phuong liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:intracom 8 ( intracom riverside)",
+        "label": "Intracom 8 ( Intracom Riverside)",
+        "districts": [
+          "Đông Anh"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong anh:vinh ngoc"
+        ]
+      },
+      {
+        "value": "nhatot:name:iris garden",
+        "label": "Iris Garden",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:jsc 34-khuat duy tien",
+        "label": "JSC 34-Khuất Duy Tiến",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:nhan chinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu ngoai giao doan",
+        "label": "Khu Ngoại Giao Đoàn",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:xuan dinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu nha o hao nam",
+        "label": "Khu nhà ở Hào Nam",
+        "districts": [
+          "Đống Đa"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong da:cat linh"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu nha o hung thinh",
+        "label": "Khu nhà ở Hưng Thịnh",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:kien hung"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu nha o thach ban",
+        "label": "Khu nhà ở Thạch Bàn",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:thach ban"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu tap the nam dong",
+        "label": "Khu tập thể Nam đồng",
+        "districts": [
+          "Đống Đa"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong da:nam dong"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu tap the vinh ho",
+        "label": "Khu tập thể Vĩnh Hồ",
+        "districts": [
+          "Đống Đa"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong da:thinh quang"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi hoang van thu",
+        "label": "Khu Đô Thị Hoàng Văn Thụ",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang van thu"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi yen hoa",
+        "label": "Khu Đô Thị Mới Yên Hòa",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi vinhomes times city",
+        "label": "Khu Đô Thị Vinhomes Times City",
+        "districts": [
+          "Hai Bà Trưng"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hai ba trung:vinh tuy"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi kim van - kim lu (golden silk)",
+        "label": "Khu đô thị Kim Văn - Kim Lũ (Golden Silk)",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dai kim"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi me tri ha",
+        "label": "Khu đô thị Mễ Trì Hạ",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi me tri thuong",
+        "label": "Khu đô thị Mễ Trì Thượng",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi my dinh ii",
+        "label": "Khu đô thị Mỹ Đình II",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi my dinh song da - sudico",
+        "label": "Khu đô thị Mỹ Đình Sông Đà - Sudico",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi nam trung yen",
+        "label": "Khu đô thị Nam Trung Yên",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi phu lam",
+        "label": "Khu đô thị Phú Lãm",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:phu lam"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi sai dong",
+        "label": "Khu đô thị Sài Đồng",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:sai dong"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi trung hoa nhan chinh",
+        "label": "Khu đô thị Trung Hòa Nhân Chính",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:trung hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi viet hung",
+        "label": "Khu đô thị Việt Hưng",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:duc giang"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi dich vong",
+        "label": "Khu đô thị mới Dịch Vọng",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi phap van - tu hiep",
+        "label": "Khu đô thị mới Pháp Vân - Tứ Hiệp",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi phung khoang",
+        "label": "Khu đô thị mới Phùng Khoang",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:thanh xuan bac"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi resco",
+        "label": "Khu đô thị mới Resco",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:co nhue 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi tan tay do",
+        "label": "Khu đô thị mới Tân Tây Đô",
+        "districts": [
+          "Đan Phượng"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dan phuong:tan lap"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi xa la",
+        "label": "Khu đô thị mới Xa La",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:phuc la"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi moi dinh cong",
+        "label": "Khu đô thị mới Định Công",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dinh cong"
+        ]
+      },
+      {
+        "value": "nhatot:name:khu do thi dai kim",
+        "label": "Khu đô thị Đại Kim",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dai kim"
+        ]
+      },
+      {
+        "value": "nhatot:name:kham thien building",
+        "label": "Khâm Thiên Building",
+        "districts": [
+          "Đống Đa"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong da:tho quan"
+        ]
+      },
+      {
+        "value": "nhatot:name:king palace 108 nguyen trai",
+        "label": "King Palace 108 Nguyễn Trãi",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:thuong dinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:kdt lang quoc te thang long",
+        "label": "KĐT Làng Quốc tế Thăng Long",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong"
+        ]
+      },
+      {
+        "value": "nhatot:name:licogi 13 tower",
+        "label": "Licogi 13 Tower",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:nhan chinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:lieu giai tower",
+        "label": "Liễu Giai Tower",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ba dinh:cong vi"
+        ]
+      },
+      {
+        "value": "nhatot:name:louis city",
+        "label": "Louis City",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:dai mo"
+        ]
+      },
+      {
+        "value": "nhatot:name:lumi hanoi",
+        "label": "Lumi Hanoi",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:tay mo"
+        ]
+      },
+      {
+        "value": "nhatot:name:luxury park view yen hoa cau giay",
+        "label": "Luxury Park View Yên hòa Cầu Giấy",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:loc ninh singashine",
+        "label": "Lộc Ninh Singashine",
+        "districts": [
+          "Chương Mỹ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:chuong my:thi tran chuc son"
+        ]
+      },
+      {
+        "value": "nhatot:name:mhd trung van",
+        "label": "MHD Trung Văn",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:trung van"
+        ]
+      },
+      {
+        "value": "nhatot:name:mandarin garden 2",
+        "label": "Mandarin Garden 2",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:tan mai"
+        ]
+      },
+      {
+        "value": "masteri_waterfront",
+        "label": "Masteri Waterfront",
+        "districts": [
+          "Gia Lâm",
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:gia lam:da ton",
+          "nhatot_ward_v1:long bien:bo de",
+          "nhatot_ward_v1:long bien:phuc dong",
+          "nhatot_ward_v1:long bien:thach ban"
+        ]
+      },
+      {
+        "value": "masteri_west_heights",
+        "label": "Masteri West Heights",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:cau dien",
+          "nhatot_ward_v1:nam tu liem:tay mo"
+        ]
+      },
+      {
+        "value": "nhatot:name:mipec xuan thuy",
+        "label": "Mipec Xuân Thủy",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong hau"
+        ]
+      },
+      {
+        "value": "nhatot:name:mon city",
+        "label": "Mon City",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:mulberry lane",
+        "label": "Mulberry Lane",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:mo lao"
+        ]
+      },
+      {
+        "value": "nhatot:name:my son tower",
+        "label": "Mỹ Sơn Tower",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:thanh xuan trung"
+        ]
+      },
+      {
+        "value": "nhatot:name:my dinh plaza 2",
+        "label": "Mỹ Đình Plaza 2",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:n01-t1 ngoai giao doan (lac hong lotus 2)",
+        "label": "N01-T1 Ngoại Giao Đoàn (Lạc Hồng Lotus 2)",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:xuan tao"
+        ]
+      },
+      {
+        "value": "nhatot:name:n03-t6 ngoai giao doan",
+        "label": "N03-T6 Ngoại Giao Đoàn",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:xuan tao"
+        ]
+      },
+      {
+        "value": "nhatot:name:nhs phuong canh residence",
+        "label": "NHS Phương Canh Residence",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:phuong canh"
+        ]
+      },
+      {
+        "value": "nhatot:name:newtaco lai xa",
+        "label": "Newtaco Lai Xá",
+        "districts": [
+          "Hoài Đức"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoai duc:kim chung"
+        ]
+      },
+      {
+        "value": "nhatot:name:ngoc ha villas",
+        "label": "Ngọc Hà Villas",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ba dinh:ngoc ha"
+        ]
+      },
+      {
+        "value": "nhatot:name:nha o xa hoi trung van",
+        "label": "Nhà ở xã hội Trung Văn",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:trung van"
+        ]
+      },
+      {
+        "value": "ocean_park",
+        "label": "Ocean Park",
+        "districts": [
+          "Gia Lâm",
+          "Long Biên",
+          "Đống Đa"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:dong da:phuong mai",
+          "nhatot_ward_v1:gia lam:co bi",
+          "nhatot_ward_v1:gia lam:da ton",
+          "nhatot_ward_v1:gia lam:dang xa",
+          "nhatot_ward_v1:gia lam:duong xa",
+          "nhatot_ward_v1:gia lam:phu dong",
+          "nhatot_ward_v1:gia lam:thi tran trau quy",
+          "nhatot_ward_v1:long bien:bo de",
+          "nhatot_ward_v1:long bien:ngoc thuy",
+          "nhatot_ward_v1:long bien:thach ban"
+        ]
+      },
+      {
+        "value": "ocean_park_1",
+        "label": "Ocean Park 1",
+        "districts": [
+          "Gia Lâm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:gia lam:da ton",
+          "nhatot_ward_v1:gia lam:thi tran trau quy"
+        ]
+      },
+      {
+        "value": "ocean_park_2",
+        "label": "Ocean Park 2",
+        "districts": [
+          "Gia Lâm"
+        ],
+        "ward_keys": []
+      },
+      {
+        "value": "nhatot:name:osaka complex",
+        "label": "Osaka Complex",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:park kiara",
+        "label": "Park Kiara",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:la khe"
+        ]
+      },
+      {
+        "value": "nhatot:name:pentstudio",
+        "label": "PentStudio",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:rice city song hong",
+        "label": "Rice City Sông Hồng",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:thuong thanh"
+        ]
+      },
+      {
+        "value": "nhatot:name:rose town",
+        "label": "Rose Town",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang liet"
+        ]
+      },
+      {
+        "value": "royal_city",
+        "label": "Royal City",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:thanh xuan:thanh xuan",
+          "nhatot_ward_v1:thanh xuan:thuong dinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:ruby ct3 (ruby city long bien)",
+        "label": "Ruby CT3 (Ruby City Long Biên)",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:long bien:giang bien"
+        ]
+      },
+      {
+        "value": "nhatot:name:sme hoang gia",
+        "label": "SME Hoàng Gia",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:nguyen trai"
+        ]
+      },
+      {
+        "value": "nhatot:name:samsora premier",
+        "label": "Samsora Premier",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:yet kieu"
+        ]
+      },
+      {
+        "value": "nhatot:name:season avenue",
+        "label": "Season Avenue",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:mo lao"
+        ]
+      },
+      {
+        "value": "nhatot:name:sky central - 176 dinh cong",
+        "label": "Sky Central - 176 Định Công",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dinh cong"
+        ]
+      },
+      {
+        "value": "smart_city",
+        "label": "Smart City",
+        "districts": [
+          "Hoài Đức",
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoai duc:kim chung",
+          "nhatot_ward_v1:hoai duc:thi tran tram troi",
+          "nhatot_ward_v1:nam tu liem:cau dien",
+          "nhatot_ward_v1:nam tu liem:dai mo",
+          "nhatot_ward_v1:nam tu liem:my dinh 1",
+          "nhatot_ward_v1:nam tu liem:tay mo"
+        ]
+      },
+      {
+        "value": "nhatot:name:star tower 283 khuong trung",
+        "label": "Star Tower 283 Khương Trung",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:khuong trung"
+        ]
+      },
+      {
+        "value": "starlake",
+        "label": "Starlake",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "phongtro123_ward_v1:tay ho:tay ho"
+        ]
+      },
+      {
+        "value": "nhatot:name:sun grand city",
+        "label": "Sun Grand City",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:thuy khue"
+        ]
+      },
+      {
+        "value": "nhatot:name:sun square",
+        "label": "Sun Square",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:sunshine city",
+        "label": "Sunshine City",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:sunshine golden river",
+        "label": "Sunshine Golden River",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:sunshine riverside",
+        "label": "Sunshine Riverside",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:tht new city",
+        "label": "THT New City",
+        "districts": [
+          "Hoài Đức"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoai duc:kim chung"
+        ]
+      },
+      {
+        "value": "nhatot:name:thanh binh garden",
+        "label": "Thanh Bình Garden",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dinh cong"
+        ]
+      },
+      {
+        "value": "nhatot:name:thanh ha cienco 5 muong thanh(kdt moi thanh ha)",
+        "label": "Thanh Hà Cienco 5 Mường Thanh(KĐT mới Thanh Hà)",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:kien hung"
+        ]
+      },
+      {
+        "value": "nhatot:name:the 6th element (chung cu c51 bo cong an)",
+        "label": "The 6th Element (Chung cư C51 Bộ Công An)",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:xuan la"
+        ]
+      },
+      {
+        "value": "nhatot:name:the garden hill",
+        "label": "The Garden Hill",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:the matrix one",
+        "label": "The Matrix One",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:the sun hh1 me tri ha",
+        "label": "The Sun HH1 Mễ Trì Hạ",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:the terra an hung",
+        "label": "The Terra An Hưng",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:la khe"
+        ]
+      },
+      {
+        "value": "nhatot:name:the two residence - gamuda garden",
+        "label": "The Two Residence - Gamuda Garden",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:yen so"
+        ]
+      },
+      {
+        "value": "nhatot:name:the vesta",
+        "label": "The Vesta",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:phu lam"
+        ]
+      },
+      {
+        "value": "nhatot:name:the zei my dinh",
+        "label": "The Zei Mỹ Đình",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 2"
+        ]
+      },
+      {
+        "value": "nhatot:name:the zenpark",
+        "label": "The Zenpark",
+        "districts": [
+          "Gia Lâm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:gia lam:duong xa"
+        ]
+      },
+      {
+        "value": "nhatot:name:thanh pho giao luu",
+        "label": "Thành phố Giao Lưu",
+        "districts": [
+          "Bắc Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:bac tu liem:co nhue 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:toa nha hon hop vuon dao",
+        "label": "Toà nhà hỗn hợp Vườn Đào",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:tan viet tower",
+        "label": "Tân Việt Tower",
+        "districts": [
+          "Hoài Đức"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoai duc:duc thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:tay ho river view",
+        "label": "Tây Hồ River View",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:tay nam ho linh dam",
+        "label": "Tây Nam Hồ Linh Đàm",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:hoang liet"
+        ]
+      },
+      {
+        "value": "nhatot:name:toa nha 282 linh nam",
+        "label": "Tòa nhà 282 Lĩnh Nam",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:linh nam"
+        ]
+      },
+      {
+        "value": "nhatot:name:toa nha d11 sunrise building",
+        "label": "Tòa nhà D11 Sunrise Building",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:cau giay:dich vong hau"
+        ]
+      },
+      {
+        "value": "nhatot:name:toa nha licogi 12",
+        "label": "Tòa nhà Licogi 12",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:dai kim"
+        ]
+      },
+      {
+        "value": "nhatot:name:to hop 310 minh khai",
+        "label": "Tổ hợp 310 Minh Khai",
+        "districts": [
+          "Hai Bà Trưng"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hai ba trung:minh khai"
+        ]
+      },
+      {
+        "value": "nhatot:name:udic westlake tay ho",
+        "label": "Udic Westlake Tây Hồ",
+        "districts": [
+          "Tây Hồ"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:tay ho:phu thuong"
+        ]
+      },
+      {
+        "value": "nhatot:name:usilk city",
+        "label": "Usilk City",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:la khe"
+        ]
+      },
+      {
+        "value": "nhatot:name:vov me tri",
+        "label": "VOV Mễ Trì",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinaconex 7",
+        "label": "Vinaconex 7",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:cau dien"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes gardenia",
+        "label": "Vinhomes Gardenia",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:cau dien"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes green bay",
+        "label": "Vinhomes Green Bay",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes green bay me tri",
+        "label": "Vinhomes Green Bay Mễ Trì",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes metropolis",
+        "label": "Vinhomes Metropolis",
+        "districts": [
+          "Ba Đình"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ba dinh:lieu giai"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes skylake",
+        "label": "Vinhomes Skylake",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:my dinh 1"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes symphony",
+        "label": "Vinhomes Symphony",
+        "districts": [
+          "Long Biên"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:long bien:phuc loi"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes times city - park hill",
+        "label": "Vinhomes Times City - Park Hill",
+        "districts": [
+          "Hai Bà Trưng"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hai ba trung:minh khai"
+        ]
+      },
+      {
+        "value": "nhatot:name:vinhomes west point",
+        "label": "Vinhomes West Point",
+        "districts": [
+          "Nam Từ Liêm"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:nam tu liem:me tri"
+        ]
+      },
+      {
+        "value": "nhatot:name:viwaseen tower",
+        "label": "Viwaseen Tower",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:nhan chinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:viet duc complex",
+        "label": "Việt Đức Complex",
+        "districts": [
+          "Thanh Xuân"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:thanh xuan:nhan chinh"
+        ]
+      },
+      {
+        "value": "nhatot:name:van phu victoria",
+        "label": "Văn Phú Victoria",
+        "districts": [
+          "Hà Đông"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:ha dong:phu la"
+        ]
+      },
+      {
+        "value": "nhatot:name:yen hoa sunshine",
+        "label": "Yên Hòa Sunshine",
+        "districts": [
+          "Cầu Giấy"
+        ],
+        "ward_keys": [
+          "alonhadat_ward_v1:cau giay:yen hoa"
+        ]
+      },
+      {
+        "value": "nhatot:name:dong phat parkview tower",
+        "label": "Đồng Phát Parkview Tower",
+        "districts": [
+          "Hoàng Mai"
+        ],
+        "ward_keys": [
+          "nhatot_ward_v1:hoang mai:vinh hung"
+        ]
+      }
+    ],
+    "bathrooms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "config_sha256": {
+    "features/reference.py": "9671c628aee82f0eef21b952a7f10a7ae2ceb30f4753ea82d50a4a9207dd61a8"
+  },
+  "date_features": [
+    "elapsed_days"
+  ],
+  "benchmark": {
+    "n": 9880,
+    "mae_vnd": 1585982.464981004,
+    "rmse_vnd": 3322152.532389007,
+    "r2": 0.6804395070224258,
+    "median_ae_vnd": 925245.3958498021,
+    "p90_ae_vnd": 3474695.9568604752,
+    "median_price_vnd": 6450000.0,
+    "nmae_pct": 24.588875426062078
+  },
+  "category_metrics": {
+    "can_ho_chung_cu": {
+      "n": 5873,
+      "mae_vnd": 2094416.155036238,
+      "rmse_vnd": 4148376.026439061,
+      "r2": 0.5260630929039605,
+      "median_ae_vnd": 1305617.9517042115,
+      "p90_ae_vnd": 4579210.568958041,
+      "median_price_vnd": 10000000.0,
+      "nmae_pct": 20.94416155036238
+    },
+    "nha_tro": {
+      "n": 4007,
+      "mae_vnd": 840778.8059606922,
+      "rmse_vnd": 1410677.5656056583,
+      "r2": 0.3064223819295364,
+      "median_ae_vnd": 615421.7119576936,
+      "p90_ae_vnd": 1735955.9548940691,
+      "median_price_vnd": 3800000.0,
+      "nmae_pct": 22.125758051597163
+    }
+  },
+  "evaluation_kind": "retrospective_same_month_cross_validation",
+  "development_n": 9880,
+  "internal_test_n": 9880,
+  "behavior": {
+    "contract_version": 2,
+    "checked_rows": 6048,
+    "bedroom_decreases": 0,
+    "area_decreases": 0,
+    "violations": 0,
+    "assumption": "Nondecreasing area/separate bedrooms with other inputs fixed; no ordering between categories."
+  },
+  "dataset": {
+    "rows": 9880,
+    "eligible_rows": 9880,
+    "posting_start": "2025-11-01",
+    "posting_end": "2026-11-25",
+    "source_counts": {
+      "nhatot": 6818,
+      "alonhadat": 1906,
+      "phongtro123": 1156
+    },
+    "area_distribution": [
+      0.02716511533791987,
+      0.16385066774585189,
+      0.14058073654390935,
+      0.08847632537434237,
+      0.13410562525293404,
+      0.09808781869688385,
+      0.009459732901659247,
+      0.3382739781464994
+    ]
+  },
+  "training_category_medians": {
+    "can_ho_chung_cu": 10000000.0,
+    "nha_tro": 3800000.0
+  },
+  "independent_test_n": null,
+  "fit_metrics": {
+    "all": {
+      "n": 9880,
+      "mae_vnd_month": 1439039.4483799918,
+      "wape_pct": 17.835931384426505
+    },
+    "can_ho_chung_cu": {
+      "n": 5873,
+      "mae_vnd_month": 1879945.284192222,
+      "wape_pct": 17.240407104536015
+    },
+    "nha_tro": {
+      "n": 4007,
+      "mae_vnd_month": 792810.3558605943,
+      "wape_pct": 20.269295908128687
+    }
+  },
+  "fit_metrics_scope": "In-sample on the exact rows used to fit this single saved candidate",
+  "report_benchmark_sha256": "3a09186f819cb8d718d19ee8dcd5f4a50d06cf414b1004c7f0efb521cb34751f",
+  "market_sha256": "49f306c23b8fbf8c6f97bb0920844eee4ff3f9c32aaf5b8ae27f44ca1d8cf5a1",
+  "training_ids_sha256": "73ca5121a9fe23757ffe1a1e9028f83c45b0236d0ce452fcd826dec34ebdb2bf"
+}

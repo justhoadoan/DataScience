@@ -42,6 +42,9 @@ docs/presentations/**/*.fdb_latexmk
 /artifacts/models/*
 # Bundle explicitly selected for the default app, including Docker builds.
 !/artifacts/models/45b83f36021b9ce9/
+!/artifacts/models/efa98763b584d088/
+/artifacts/models/efa98763b584d088/support.json
+/artifacts/models/efa98763b584d088/training_ids.csv
 /data/processed/observations.sqlite3*
 /data/processed/crawl_runs/
 /data/benchmark/temporal_protocol.json

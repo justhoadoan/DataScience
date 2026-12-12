@@ -66,13 +66,13 @@
       "champion_improvement_pct": 2.14545884150672
     }
   ],
-  "serving_model": "45b83f36021b9ce9",
+  "serving_model": "efa98763b584d088",
   "serving_selection": {
     "kind": "explicit_user_selection",
-    "selected_at": "2026-11-30T20:35:55.848887+07:00",
-    "previous_serving_model": "ec9a7bf02b42ae3b",
-    "reason": "Use the enriched model with valuation date, ward/commune, development and bathroom inputs in the default app.",
+    "selected_at": "2026-12-12T17:29:41+07:00",
+    "previous_serving_model": "45b83f36021b9ce9",
+    "reason": "Fit the nine-feature HGB on the 9,880 property-group and month representatives used in the course report.",
     "automatic_promotion": false,
-    "evaluation_kind": "retrospective_chronological_development"
+    "evaluation_kind": "retrospective_same_month_cross_validation"
   }
 }

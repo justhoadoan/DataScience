@@ -25,5 +25,6 @@ Several checks consume predictions, validation assignments and manifests from ea
 | Date encoding, target scale, RF feature comparison and November cutoff | `.work/benchmark-followup/run_model_followup.py` (stages `restore`, `time` and `target`), `run_rf_input_ablation.py`, `run_october_cutoff.py` in the same directory |
 | Monthly leaf-size diagnostics and relative error by property type | `.work/benchmark-followup/check_hgb_monthly_leaves.py`, `feb_median_diagnostic.py`, `test_area_wape.py` in the same directory |
 | November cutoff with one training observation per group and month | `python .work/cutoff-training-group-month-comparison/run.py` |
+| Final app fit on the 9,880 benchmark observations | Run `.work/app-9880-candidate/run.py`, then run `.work/app-9880-candidate/prepare_release.py` with the candidate version printed by the first command. |
 
 The November cutoff runner saves predictions for eligible observations. The report figure selects the earliest November observation per property group and checks those representatives against the benchmark assignments.

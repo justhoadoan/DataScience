@@ -23,7 +23,8 @@ frontend/node_modules/
 frontend/dist/
 artifacts/temporal/
 artifacts/models/*
-!artifacts/models/45b83f36021b9ce9
-!artifacts/models/45b83f36021b9ce9/**
-artifacts/models/45b83f36021b9ce9/training_code/
-artifacts/models/45b83f36021b9ce9/training_ids.csv
+!artifacts/models/efa98763b584d088
+!artifacts/models/efa98763b584d088/**
+artifacts/models/efa98763b584d088/training_code/
+artifacts/models/efa98763b584d088/training_ids.csv
+artifacts/models/efa98763b584d088/support.json
