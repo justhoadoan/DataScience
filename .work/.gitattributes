@@ -1,0 +1,2 @@
+# Keep archived script bytes so benchmark SHA-256 checks remain valid.
+*.py -text
